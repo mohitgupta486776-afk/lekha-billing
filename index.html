@@ -1,0 +1,4073 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="showroom">
+  <title>Lekha — Fast Counter Billing. Your Data, Your PC.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (White & Gemini-Blue Glass-UI) */
+      --background: #f6f9ff;
+      --surface-glass: rgba(255, 255, 255, 0.78);
+      --surface-glass-strong: rgba(255, 255, 255, 0.92);
+      --surface-container-low: #ffffff;
+      --surface-container: #edf3fc;
+      --surface-container-high: #e1ebfa;
+      --bg-orb-1: rgba(26, 115, 232, 0.11);
+      --bg-orb-2: rgba(56, 189, 248, 0.1);
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #5f6368;
+
+      /* Rules & glass borders */
+      --outline: #c6d2e3;
+      --outline-variant: #e2e8f2;
+      --glass-border: rgba(26, 115, 232, 0.14);
+
+      /* Accents */
+      --primary: #1a73e8;
+      --on-primary: #ffffff;
+      --primary-container: #e8f0fe;
+      --on-primary-container: #1557b0;
+      --secondary: #bf4800;
+      --tertiary: #1d1d1f;
+      --error: #d93025;
+      --on-error: #ffffff;
+      --error-container: #fce8e6;
+      --positive: #188038;
+      --positive-container: #e6f4ea;
+      --warning: #b06000;
+      --warning-container: #fef7e0;
+      --whatsapp: #128c4a;
+      --whatsapp-hover: #0e703b;
+      --whatsapp-container: #e6f7ed;
+
+      /* Print tokens */
+      --paper-bg: #ffffff;
+      --paper-ink: #111827;
+      --paper-muted: #4b5563;
+      --paper-border: #d1d5db;
+
+      /* Accent swatch tokens */
+      --swatch-blue: #1a73e8;
+      --swatch-red: #ef4444;
+      --swatch-emerald: #0d9488;
+      --swatch-indigo: #4f46e5;
+      --swatch-amber: #d97706;
+
+      /* Data series */
+      --data-1: #1a73e8;
+      --data-2: #188038;
+      --data-3: #bf4800;
+      --data-4: #8944ab;
+      --data-context: #9aa0a6;
+
+      /* Focus ring */
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', 'Noto Sans Devanagari', system-ui, sans-serif;
+      --font-body: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+      --font-label: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.025rem, 0.98rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+
+      /* Effects */
+      --headline-tracking: -0.03em;
+      --figure-tracking: -0.025em;
+      --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --tile-shadow-hover: 0 12px 32px rgba(26, 115, 232, 0.12);
+      --glass-blur: blur(18px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #0b0d12;
+      --surface-glass: rgba(20, 23, 31, 0.8);
+      --surface-glass-strong: rgba(24, 27, 36, 0.94);
+      --surface-container-low: #151821;
+      --surface-container: #1d212d;
+      --surface-container-high: #282d3d;
+      --bg-orb-1: rgba(239, 68, 68, 0.14);
+      --bg-orb-2: rgba(185, 28, 28, 0.1);
+
+      --on-surface: #f4f5f7;
+      --on-surface-variant: #a1a7b3;
+
+      --outline: #363d4f;
+      --outline-variant: #262b38;
+      --glass-border: rgba(239, 68, 68, 0.22);
+
+      --primary: #ef4444;
+      --on-primary: #ffffff;
+      --primary-container: rgba(239, 68, 68, 0.16);
+      --on-primary-container: #fca5a5;
+      --secondary: #fb923c;
+      --tertiary: #f4f5f7;
+      --error: #f87171;
+      --on-error: #1a0606;
+      --error-container: rgba(248, 113, 113, 0.16);
+      --positive: #4ade80;
+      --positive-container: rgba(74, 222, 128, 0.14);
+      --warning: #fbbf24;
+      --warning-container: rgba(251, 191, 36, 0.15);
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --whatsapp-container: rgba(22, 163, 74, 0.18);
+
+      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --tile-shadow-hover: 0 14px 36px rgba(239, 68, 68, 0.18);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+      background-color: var(--background);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-orb-1), transparent 42%),
+        radial-gradient(circle at 88% 18%, var(--bg-orb-2), transparent 38%);
+      background-attachment: fixed;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      letter-spacing: var(--headline-tracking);
+    }
+    h1 { font-size: var(--display-size); font-weight: 700; line-height: 1.1; }
+    h2 { font-size: var(--headline-size); font-weight: 700; line-height: 1.15; }
+    h3 { font-size: var(--subhead-size); font-weight: 600; line-height: 1.25; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .muted { color: var(--on-surface-variant); }
+    .label-text {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* App Shell */
+    .app-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Glass surfaces */
+    .glass-panel {
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--glass-shadow);
+      padding: var(--space-lg);
+    }
+    .glass-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .glass-tile.clickable:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+
+    /* Header bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-glass-strong);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--glass-shadow);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .brand-tagline {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Navigation Tabs */
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 0 var(--space-md);
+      font-size: 0.8125rem;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--primary-container); }
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: var(--on-primary);
+      box-shadow: 0 4px 14px rgba(18, 140, 74, 0.28);
+    }
+    .btn-whatsapp:hover:not(:disabled) {
+      background: var(--whatsapp-hover);
+    }
+
+    /* Inputs & Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select { padding-right: 2rem; }
+    .textarea { min-height: 80px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+    .input-compact {
+      min-height: 38px;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.875rem;
+    }
+
+    /* Chips & Badges */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip-positive { background: var(--positive-container); color: var(--positive); }
+    .chip-warning { background: var(--warning-container); color: var(--warning); }
+    .chip-error { background: var(--error-container); color: var(--error); }
+    .chip-neutral { background: var(--surface-container); color: var(--on-surface-variant); }
+
+    /* Grid layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .billing-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* CRITICAL: Counter Billing Line Items Grid — ZERO Horizontal Scrollbar */
+    .line-items-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .line-items-head {
+      display: grid;
+      grid-template-columns: minmax(0, 2.3fr) minmax(0, 0.72fr) minmax(0, 0.95fr) minmax(0, 0.72fr) minmax(0, 0.85fr) minmax(0, 1.05fr) 40px;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .line-item-row {
+      display: grid;
+      grid-template-columns: minmax(0, 2.3fr) minmax(0, 0.72fr) minmax(0, 0.95fr) minmax(0, 0.72fr) minmax(0, 0.85fr) minmax(0, 1.05fr) 40px;
+      gap: var(--space-xs);
+      align-items: end;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+    }
+    .line-cell-label {
+      display: none;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+    }
+    .line-amount-box {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 0.5rem;
+      background: var(--surface-container);
+      border-radius: var(--rounded-md);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      padding: 0;
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:hover { color: var(--error); border-color: var(--error); background: var(--error-container); }
+
+    @media (max-width: 1080px) {
+      .billing-workspace { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .line-items-head { display: none; }
+      .line-item-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-sm);
+      }
+      .line-cell-item { grid-column: 1 / -1; }
+      .line-cell-amount { grid-column: 1 / 3; }
+      .line-cell-del { grid-column: 3 / 4; justify-self: end; }
+      .line-cell-label { display: block; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Standard clean tables (no overflowing forced widths) */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .data-table th, .data-table td {
+      text-align: left;
+      padding: 0.65rem 0.55rem;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      vertical-align: middle;
+    }
+    .data-table th {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+    .data-table .num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Invoice Preview Paper */
+    .invoice-paper {
+      background: var(--paper-bg);
+      color: var(--paper-ink);
+      border: 1px solid var(--paper-border);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      margin: 0 auto;
+      width: 100%;
+      transition: max-width var(--dur-short) var(--ease-out);
+    }
+    .invoice-paper.tpl-a4 { max-width: 100%; }
+    .invoice-paper.tpl-80 { max-width: 340px; padding: var(--space-md); font-size: 0.8rem; }
+    .invoice-paper.tpl-58 { max-width: 260px; padding: var(--space-sm); font-size: 0.74rem; }
+    .invoice-paper table { width: 100%; border-collapse: collapse; margin-block: var(--space-sm); }
+    .invoice-paper th, .invoice-paper td {
+      border-bottom: 1px solid var(--paper-border);
+      padding: 0.35rem 0.25rem;
+      font-size: 0.82em;
+      text-align: left;
+    }
+    .invoice-paper th.num, .invoice-paper td.num { text-align: right; font-family: var(--font-mono); }
+
+    /* Color swatches */
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--rounded);
+      border: 2px solid var(--surface-container-low);
+      box-shadow: 0 0 0 1px var(--outline);
+      cursor: pointer;
+    }
+    .swatch-btn.active { box-shadow: 0 0 0 2px var(--on-surface); transform: scale(1.1); }
+    .swatch-blue { background: var(--swatch-blue); }
+    .swatch-red { background: var(--swatch-red); }
+    .swatch-emerald { background: var(--swatch-emerald); }
+    .swatch-indigo { background: var(--swatch-indigo); }
+    .swatch-amber { background: var(--swatch-amber); }
+
+    /* Welcome Hero */
+    .welcome-hero {
+      max-width: 920px;
+      margin: var(--space-lg) auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      text-align: left;
+    }
+
+    /* Toast & Inline Banner */
+    .toast-banner {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      z-index: 60;
+      max-width: 380px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      background: var(--tertiary);
+      color: var(--background);
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: var(--glass-shadow);
+      display: none;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .toast-banner.visible { display: flex; }
+
+    /* Modal Sheet for WhatsApp Share / Barcode Print / Delta Sync */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface-glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .hidden { display: none !important; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; }
+    .row-wrap { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+    .stack-sm { display: flex; flex-direction: column; gap: var(--space-sm); }
+    .stack-md { display: flex; flex-direction: column; gap: var(--space-md); }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .glass-panel { padding: var(--space-md); }
+      .top-bar { padding: var(--space-sm); }
+      .data-table th.hide-sm, .data-table td.hide-sm { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Clean Print Output */
+    @media print {
+      body { background: var(--paper-bg) !important; color: var(--paper-ink) !important; }
+      .no-print, .top-bar, .nav-strip, .billing-editor-col, .toast-banner, .modal-backdrop { display: none !important; }
+      .app-shell { max-width: 100%; padding: 0; }
+      .billing-workspace { display: block; }
+      .invoice-paper { border: 0; box-shadow: none; padding: 0; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar no-print">
+      <div class="brand-lockup">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="11" fill="var(--primary)"/>
+          <path d="M12 11V28H24" stroke="var(--on-primary)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 14L28 22M28 14L20 22" stroke="var(--on-primary)" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>
+          <circle cx="29" cy="28" r="2.5" fill="var(--on-primary)"/>
+        </svg>
+        <div>
+          <div class="brand-name" id="brand-title">Lekha</div>
+          <div class="brand-tagline" id="brand-subtitle">Fast Counter Billing. Your Data, Your PC.</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Profile Switcher (visible after setup) -->
+        <div id="profile-switcher-wrap" class="row-wrap hidden">
+          <select id="active-profile-select" class="select input-compact" style="max-width: 210px;" aria-label="Active business profile" onchange="switchBusinessProfile(this.value)"></select>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="openAddBusinessWizard()" id="btn-add-biz">+ Store</button>
+        </div>
+
+        <!-- Language Toggle -->
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleLanguage()" id="btn-lang-toggle" title="Switch English / Hindi">EN / हिन्दी</button>
+
+        <!-- Dark + Red Mode Toggle -->
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleThemeMode()" id="btn-theme-toggle">Dark + Red</button>
+
+        <!-- Accent Color Picker -->
+        <div class="row-wrap" title="Custom accent colour">
+          <label for="accent-picker" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Accent Colour</label>
+          <input type="color" id="accent-picker" value="#1a73e8" onchange="applyCustomAccent(this.value)" style="width:34px;height:34px;border:1px solid var(--outline);border-radius:var(--rounded);background:transparent;cursor:pointer;padding:2px;">
+        </div>
+      </div>
+    </header>
+
+    <!-- FIRST-VISIT WELCOME & ONBOARDING FLOW -->
+    <section id="onboarding-view" class="welcome-hero hidden">
+      <!-- Step 1: Welcome Intro -->
+      <div id="onboard-step-1" class="glass-panel stack-md">
+        <div class="row-wrap" style="justify-content:center;">
+          <span class="chip">Open-Source MIT · Offline-First · Zero Lock-In</span>
+        </div>
+        <h1 id="welcome-heading">Fast Counter Billing.<br>Your Data, Your PC.</h1>
+        <p class="muted" id="welcome-lede" style="max-width: 58ch; margin: 0 auto;">
+          Lekha is an independent, open-source GST invoicing, Digital Bahi Khata, inventory, and smart-sync workspace. Every record stays in your local workspace—no account signup, no cloud lock-in, and no subscription traps.
+        </p>
+
+        <div class="feature-grid">
+          <div class="glass-tile">
+            <h3>GST &amp; Scannable UPI QR</h3>
+            <p class="muted" style="font-size:0.85rem;margin:0.35rem 0 0;">Automatic CGST+SGST or IGST calculation, Indian amount in words, A4 &amp; 58mm/80mm thermal receipts, and dynamic UPI QR codes.</p>
+          </div>
+          <div class="glass-tile">
+            <h3>Digital Bahi Khata</h3>
+            <p class="muted" style="font-size:0.85rem;margin:0.35rem 0 0;">Track customer udhaar and supplier payables with a live overdue queue and 1-click WhatsApp payment reminders.</p>
+          </div>
+          <div class="glass-tile">
+            <h3>Inventory &amp; Barcodes</h3>
+            <p class="muted" style="font-size:0.85rem;margin:0.35rem 0 0;">Auto stock deduction on billing, low-stock alerts, Code-128 sticker generation, plus Purchases &amp; P&amp;L reports.</p>
+          </div>
+          <div class="glass-tile">
+            <h3>AES-256 &amp; Smart Sync</h3>
+            <p class="muted" style="font-size:0.85rem;margin:0.35rem 0 0;">Password-encrypted .lekha backups, 1-click Google Drive folder sync, Smart Merge, and Fast Delta Sync QR codes.</p>
+          </div>
+        </div>
+
+        <div class="row-wrap" style="justify-content:center;padding-top:var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="goToStoreSetupStep()" id="btn-start-setup">Set Up Your Store Details →</button>
+          <button type="button" class="btn btn-secondary" onclick="loadSampleWorkspace()">Try with Sample Indian Shop</button>
+          <label class="btn btn-ghost" style="cursor:pointer;">
+            Restore .lekha Backup
+            <input type="file" accept=".lekha,.json" onchange="handleQuickRestoreFile(this)" style="display:none;">
+          </label>
+        </div>
+      </div>
+
+      <!-- Step 2: Store Details Form -->
+      <div id="onboard-step-2" class="glass-panel stack-md hidden" style="text-align:left;max-width:680px;margin:0 auto;width:100%;">
+        <div class="row-between">
+          <div>
+            <h2 id="setup-title">Configure Your Store Profile</h2>
+            <p class="muted" style="margin:0.25rem 0 0;font-size:0.9rem;">Used on GST invoices, tax state checks, and UPI payment QR codes.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="backToWelcomeStep()">← Back</button>
+        </div>
+
+        <div id="setup-error-banner" class="chip chip-error hidden" style="padding:0.6rem 0.9rem;border-radius:var(--rounded-md);"></div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label class="label-text" for="setup-biz-name">Business Name *</label>
+            <input type="text" id="setup-biz-name" class="input" placeholder="e.g., Kaveri Electronics &amp; Electricals">
+          </div>
+          <div class="field-group">
+            <label class="label-text" for="setup-gstin">GSTIN (Optional for Unregistered)</label>
+            <input type="text" id="setup-gstin" class="input mono" maxlength="15" placeholder="e.g., 29ABCDE1234F1Z5" oninput="autoDetectStateFromGstin(this.value, 'setup-state')">
+          </div>
+          <div class="field-group">
+            <label class="label-text" for="setup-state">Business State (Place of Supply) *</label>
+            <select id="setup-state" class="select"></select>
+          </div>
+          <div class="field-group">
+            <label class="label-text" for="setup-upi">Merchant UPI ID (for Invoice QR)</label>
+            <input type="text" id="setup-upi" class="input mono" placeholder="e.g., kaveristore@okicici">
+          </div>
+          <div class="field-group">
+            <label class="label-text" for="setup-phone">Store Phone Number</label>
+            <input type="tel" id="setup-phone" class="input mono" placeholder="e.g., 9876543210">
+          </div>
+          <div class="field-group">
+            <label class="label-text" for="setup-address">Store Address</label>
+            <input type="text" id="setup-address" class="input" placeholder="Shop 12, MG Road, Bengaluru">
+          </div>
+        </div>
+
+        <div class="glass-tile row-between">
+          <div class="row-wrap">
+            <div id="setup-logo-preview" style="width:52px;height:52px;border-radius:12px;border:1px solid var(--outline);display:flex;align-items:center;justify-content:center;background:var(--surface-container);overflow:hidden;"></div>
+            <div>
+              <div style="font-weight:600;font-size:0.9rem;">Shop Logo (Optional)</div>
+              <div class="muted" style="font-size:0.78rem;">Upload SVG, PNG, or JPG. Stored safely for invoice headers.</div>
+            </div>
+          </div>
+          <div class="row-wrap">
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              Upload Logo
+              <input type="file" id="setup-logo-file" accept="image/*" onchange="handleLogoUpload(this, 'setup')" style="display:none;">
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="clearUploadedLogo('setup')">Reset</button>
+          </div>
+        </div>
+
+        <div class="row-between" style="padding-top:var(--space-sm);">
+          <span class="muted" style="font-size:0.8rem;">You can add multiple store profiles later.</span>
+          <button type="button" class="btn btn-primary" onclick="completeStoreSetup()" id="btn-enter-workspace">Save &amp; Enter Workspace →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN WORKSPACE -->
+    <main id="main-workspace" class="stack-md hidden">
+      <!-- Navigation -->
+      <nav class="nav-strip no-print" aria-label="Main modules">
+        <button type="button" class="nav-btn active" data-tab="billing" onclick="switchTab('billing')" id="nav-billing">Counter Billing</button>
+        <button type="button" class="nav-btn" data-tab="bills" onclick="switchTab('bills')" id="nav-bills">Saved Bills</button>
+        <button type="button" class="nav-btn" data-tab="khata" onclick="switchTab('khata')" id="nav-khata">Bahi Khata</button>
+        <button type="button" class="nav-btn" data-tab="inventory" onclick="switchTab('inventory')" id="nav-inventory">Inventory &amp; Barcodes</button>
+        <button type="button" class="nav-btn" data-tab="purchases" onclick="switchTab('purchases')" id="nav-purchases">Purchases &amp; Expenses</button>
+        <button type="button" class="nav-btn" data-tab="reports" onclick="switchTab('reports')" id="nav-reports">Reports &amp; GSTR-1</button>
+        <button type="button" class="nav-btn" data-tab="sync" onclick="switchTab('sync')" id="nav-sync">Sync &amp; Settings</button>
+      </nav>
+
+      <!-- TAB 1: COUNTER BILLING -->
+      <section id="tab-billing" class="billing-workspace">
+        <!-- Left: Billing Editor -->
+        <div class="glass-panel stack-md billing-editor-col">
+          <div class="row-between">
+            <div>
+              <h2 id="billing-heading">Counter Billing</h2>
+              <span class="muted" id="tax-regime-badge" style="font-size:0.82rem;">Intra-State: CGST + SGST</span>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="resetCurrentBill()">New Bill</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentBill()">Save Bill</button>
+            </div>
+          </div>
+
+          <!-- Document Meta -->
+          <div class="grid-3">
+            <div class="field-group">
+              <label class="label-text" for="bill-doc-type">Document Type</label>
+              <select id="bill-doc-type" class="select input-compact" onchange="onBillMetaChange()">
+                <option value="Tax Invoice">Tax Invoice</option>
+                <option value="Bill of Supply">Bill of Supply (0% GST)</option>
+                <option value="Quotation">Quotation / Estimate</option>
+                <option value="Delivery Challan">Delivery Challan</option>
+                <option value="Credit Note">Credit Note</option>
+                <option value="Debit Note">Debit Note</option>
+                <option value="Payment Receipt">Payment Receipt</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="bill-number">Document No.</label>
+              <input type="text" id="bill-number" class="input input-compact mono" oninput="renderLiveInvoicePreview()">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="bill-date">Date</label>
+              <input type="date" id="bill-date" class="input input-compact mono" onchange="renderLiveInvoicePreview()">
+            </div>
+          </div>
+
+          <!-- Party / Customer -->
+          <div class="glass-tile stack-sm">
+            <div class="row-between">
+              <strong style="font-size:0.9rem;">Customer &amp; Place of Supply</strong>
+              <select id="bill-customer-select" class="select input-compact" style="max-width:220px;" onchange="selectCustomerForBill(this.value)" aria-label="Select existing customer">
+                <option value="">Walk-in / New Customer</option>
+              </select>
+            </div>
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="label-text" for="bill-party-name">Customer Name</label>
+                <input type="text" id="bill-party-name" class="input input-compact" placeholder="Cash Customer / Party Name" oninput="renderLiveInvoicePreview()">
+              </div>
+              <div class="field-group">
+                <label class="label-text" for="bill-party-phone">WhatsApp / Phone</label>
+                <input type="tel" id="bill-party-phone" class="input input-compact mono" placeholder="10-digit mobile" oninput="renderLiveInvoicePreview()">
+              </div>
+              <div class="field-group">
+                <label class="label-text" for="bill-party-state">Place of Supply (State)</label>
+                <select id="bill-party-state" class="select input-compact" onchange="recalculateBillTotals()"></select>
+              </div>
+              <div class="field-group">
+                <label class="label-text" for="bill-party-gstin">Customer GSTIN (Optional)</label>
+                <input type="text" id="bill-party-gstin" class="input input-compact mono" maxlength="15" placeholder="Unregistered" oninput="renderLiveInvoicePreview()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Barcode / Item Add Bar -->
+          <div class="row-between" style="background:var(--surface-container);padding:var(--space-sm);border-radius:var(--rounded-md);">
+            <div style="flex:1 1 220px;">
+              <label class="label-text" for="quick-barcode-input">Scan Barcode or Quick-Add Inventory Item</label>
+              <div class="row-wrap">
+                <input type="text" id="quick-barcode-input" class="input input-compact mono" placeholder="Enter barcode (e.g. LKH1001) or item name" onkeydown="handleBarcodeEnter(event)" style="flex:1;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="addByBarcodeOrSearch()">Add Item</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="addBlankLineItem()">+ Blank Line</button>
+          </div>
+
+          <!-- Line Items Grid (NO Horizontal Scrollbar) -->
+          <div class="line-items-wrap">
+            <div class="line-items-head" aria-hidden="true">
+              <span>Item / HSN</span>
+              <span>Qty</span>
+              <span>Rate (₹)</span>
+              <span>Disc %</span>
+              <span>GST %</span>
+              <span style="text-align:right;">Amount</span>
+              <span></span>
+            </div>
+            <div id="line-items-container" class="stack-sm"></div>
+          </div>
+
+          <!-- Extra Discount, Round-off & Payment -->
+          <div class="grid-3">
+            <div class="field-group">
+              <label class="label-text" for="bill-extra-disc">Overall Discount (₹)</label>
+              <input type="number" id="bill-extra-disc" class="input input-compact mono" min="0" step="0.01" value="0" oninput="recalculateBillTotals()">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="bill-payment-mode">Payment Mode</label>
+              <select id="bill-payment-mode" class="select input-compact" onchange="onPaymentModeChange()">
+                <option value="UPI">UPI</option>
+                <option value="Cash">Cash</option>
+                <option value="Card/Bank">Card / Bank</option>
+                <option value="Credit">Udhaar (Credit)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="bill-paid-amount">Paid Now (₹)</label>
+              <input type="number" id="bill-paid-amount" class="input input-compact mono" min="0" step="0.01" oninput="renderLiveInvoicePreview()">
+            </div>
+          </div>
+
+          <div class="row-between">
+            <label class="row-wrap" style="font-size:0.875rem;cursor:pointer;">
+              <input type="checkbox" id="bill-roundoff-toggle" checked onchange="recalculateBillTotals()">
+              <span>Auto Round-Off Total</span>
+            </label>
+            <div class="row-wrap">
+              <span class="muted" style="font-size:0.85rem;">Grand Total:</span>
+              <span id="editor-grand-total" class="kpi-value" style="color:var(--primary);">₹0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Invoice Preview & Action Bar -->
+        <div class="glass-panel stack-md">
+          <div class="row-between no-print">
+            <div class="row-wrap">
+              <button type="button" class="btn btn-sm btn-primary" id="tpl-btn-a4" onclick="setPreviewTemplate('a4')">A4</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="tpl-btn-80" onclick="setPreviewTemplate('80')">80mm</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="tpl-btn-58" onclick="setPreviewTemplate('58')">58mm</button>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-sm btn-whatsapp" onclick="openWhatsAppShareForCurrentBill()" id="btn-wa-counter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Share with WhatsApp
+              </button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="printCurrentInvoice()">Print</button>
+            </div>
+          </div>
+
+          <div id="invoice-preview-paper" class="invoice-paper tpl-a4"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SAVED BILLS -->
+      <section id="tab-bills" class="glass-panel stack-md hidden">
+        <div class="row-between">
+          <div>
+            <h2>Saved Bills &amp; Documents</h2>
+            <p class="muted" style="margin:0.2rem 0 0;font-size:0.875rem;">Convert Quotations to Invoices, print templates, or send instant WhatsApp summaries.</p>
+          </div>
+          <div class="row-wrap">
+            <select id="bills-filter-type" class="select input-compact" style="max-width:170px;" onchange="renderSavedBillsTable()">
+              <option value="ALL">All Types</option>
+              <option value="Tax Invoice">Tax Invoice</option>
+              <option value="Bill of Supply">Bill of Supply</option>
+              <option value="Quotation">Quotation</option>
+              <option value="Delivery Challan">Delivery Challan</option>
+              <option value="Credit Note">Credit Note</option>
+              <option value="Debit Note">Debit Note</option>
+              <option value="Payment Receipt">Payment Receipt</option>
+            </select>
+            <input type="text" id="bills-search-input" class="input input-compact" style="max-width:210px;" placeholder="Search bill # or party..." oninput="renderSavedBillsTable()">
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Bill #</th>
+              <th class="hide-sm">Type</th>
+              <th>Customer</th>
+              <th class="hide-sm">Date</th>
+              <th class="num">Total</th>
+              <th class="num">Balance</th>
+              <th style="text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="saved-bills-tbody"></tbody>
+        </table>
+      </section>
+
+      <!-- TAB 3: DIGITAL BAHI KHATA -->
+      <section id="tab-khata" class="stack-md hidden">
+        <div class="grid-4" id="khata-kpis"></div>
+
+        <div class="grid-2">
+          <!-- Party Directory & Add Ledger -->
+          <div class="glass-panel stack-md">
+            <div class="row-between">
+              <h3>Party Ledgers (Bahi Khata)</h3>
+              <button type="button" class="btn btn-primary btn-sm" onclick="toggleAddPartyForm()">+ Add Party</button>
+            </div>
+
+            <div id="add-party-form" class="glass-tile stack-sm hidden">
+              <div class="grid-2">
+                <div class="field-group">
+                  <label class="label-text" for="party-name-in">Party Name *</label>
+                  <input type="text" id="party-name-in" class="input input-compact" placeholder="e.g., Sharma Traders">
+                </div>
+                <div class="field-group">
+                  <label class="label-text" for="party-phone-in">WhatsApp / Phone *</label>
+                  <input type="tel" id="party-phone-in" class="input input-compact mono" placeholder="9876543210">
+                </div>
+                <div class="field-group">
+                  <label class="label-text" for="party-role-in">Ledger Type</label>
+                  <select id="party-role-in" class="select input-compact">
+                    <option value="customer">Customer (Receivable / Udhaar)</option>
+                    <option value="supplier">Supplier (Payable)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="label-text" for="party-opening-in">Opening Balance (₹)</label>
+                  <input type="number" id="party-opening-in" class="input input-compact mono" value="0">
+                </div>
+              </div>
+              <div class="row-between">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAddPartyForm()">Cancel</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveNewParty()">Save Party</button>
+              </div>
+            </div>
+
+            <!-- Record Payment Entry -->
+            <div class="glass-tile stack-sm">
+              <strong style="font-size:0.875rem;">Quick Udhaar / Payment Entry</strong>
+              <div class="grid-3">
+                <div class="field-group">
+                  <label class="label-text" for="khata-entry-party">Select Party</label>
+                  <select id="khata-entry-party" class="select input-compact"></select>
+                </div>
+                <div class="field-group">
+                  <label class="label-text" for="khata-entry-type">Entry Type</label>
+                  <select id="khata-entry-type" class="select input-compact">
+                    <option value="got">You Got (Payment In)</option>
+                    <option value="gave">You Gave (Udhaar / Paid)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="label-text" for="khata-entry-amount">Amount (₹)</label>
+                  <input type="number" id="khata-entry-amount" class="input input-compact mono" min="1" placeholder="500">
+                </div>
+              </div>
+              <div class="row-between">
+                <input type="text" id="khata-entry-note" class="input input-compact" placeholder="Note (e.g. Cash settled)" style="flex:1;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="recordKhataEntry()">Record Entry</button>
+              </div>
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Party</th>
+                  <th class="hide-sm">Phone</th>
+                  <th class="num">Net Balance</th>
+                  <th style="text-align:right;">Quick Action</th>
+                </tr>
+              </thead>
+              <tbody id="khata-parties-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Overdue Reminder Queue -->
+          <div class="glass-panel stack-md">
+            <div class="row-between">
+              <div>
+                <h3>Overdue Reminder Queue</h3>
+                <p class="muted" style="margin:0.2rem 0 0;font-size:0.82rem;">Customers with pending udhaar balances. Send polite reminders via WhatsApp.</p>
+              </div>
+              <span class="chip chip-warning" id="overdue-count-chip">0 Pending</span>
+            </div>
+            <div id="overdue-queue-list" class="stack-sm"></div>
+
+            <h3 style="margin-top:var(--space-sm);">Recent Ledger Transactions</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Party</th>
+                  <th>Type</th>
+                  <th class="num">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="khata-txns-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: INVENTORY & CODE-128 BARCODES -->
+      <section id="tab-inventory" class="glass-panel stack-md hidden">
+        <div class="row-between">
+          <div>
+            <h2>Inventory &amp; Code-128 Barcodes</h2>
+            <p class="muted" style="margin:0.2rem 0 0;font-size:0.875rem;">Stock deducts automatically on Tax Invoices &amp; Bills of Supply, and increases on Purchases.</p>
+          </div>
+          <div class="row-wrap">
+            <input type="text" id="inv-search" class="input input-compact" style="max-width:210px;" placeholder="Filter SKU or item..." oninput="renderInventoryTable()">
+            <button type="button" class="btn btn-primary btn-sm" onclick="toggleAddItemForm()">+ Add Product</button>
+          </div>
+        </div>
+
+        <div id="add-item-form" class="glass-tile stack-sm hidden">
+          <div class="grid-4">
+            <div class="field-group">
+              <label class="label-text" for="item-name-in">Product / Service Name *</label>
+              <input type="text" id="item-name-in" class="input input-compact" placeholder="e.g., LED Bulb 9W">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="item-hsn-in">HSN / SAC Code</label>
+              <input type="text" id="item-hsn-in" class="input input-compact mono" placeholder="8539">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="item-barcode-in">Barcode (auto if blank)</label>
+              <input type="text" id="item-barcode-in" class="input input-compact mono" placeholder="LKH1009">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="item-gst-in">GST Rate (%)</label>
+              <select id="item-gst-in" class="select input-compact">
+                <option value="0">0%</option>
+                <option value="5">5%</option>
+                <option value="12">12%</option>
+                <option value="18" selected>18%</option>
+                <option value="28">28%</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="item-sale-in">Sale Price (₹) *</label>
+              <input type="number" id="item-sale-in" class="input input-compact mono" min="0" step="0.01" placeholder="140">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="item-cost-in">Purchase Cost (₹)</label>
+              <input type="number" id="item-cost-in" class="input input-compact mono" min="0" step="0.01" placeholder="95">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="item-stock-in">Opening Stock</label>
+              <input type="number" id="item-stock-in" class="input input-compact mono" value="20">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="item-min-in">Low-Stock Alert Level</label>
+              <input type="number" id="item-min-in" class="input input-compact mono" value="5">
+            </div>
+          </div>
+          <div class="row-between">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAddItemForm()">Cancel</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveNewItem()">Save Item</button>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th class="hide-sm">HSN</th>
+              <th class="hide-sm">Barcode</th>
+              <th class="num">Sale (₹)</th>
+              <th class="num">GST</th>
+              <th class="num">Stock</th>
+              <th style="text-align:right;">Sticker / Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-tbody"></tbody>
+        </table>
+      </section>
+
+      <!-- TAB 5: PURCHASES & EXPENSES -->
+      <section id="tab-purchases" class="grid-2 hidden">
+        <!-- Record Purchase -->
+        <div class="glass-panel stack-md">
+          <h3>Stock Purchases (Bills In)</h3>
+          <div class="glass-tile stack-sm">
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="label-text" for="pur-supplier">Supplier Name</label>
+                <input type="text" id="pur-supplier" class="input input-compact" placeholder="e.g., Metro Distributors">
+              </div>
+              <div class="field-group">
+                <label class="label-text" for="pur-item">Inventory Item (restocks qty)</label>
+                <select id="pur-item" class="select input-compact"></select>
+              </div>
+              <div class="field-group">
+                <label class="label-text" for="pur-qty">Quantity</label>
+                <input type="number" id="pur-qty" class="input input-compact mono" min="1" value="10">
+              </div>
+              <div class="field-group">
+                <label class="label-text" for="pur-total">Total Bill Amount (₹)</label>
+                <input type="number" id="pur-total" class="input input-compact mono" min="0" step="0.01" placeholder="1200">
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="recordPurchase()">Record Purchase &amp; Restock</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Date</th><th>Supplier</th><th>Item &amp; Qty</th><th class="num">Amount</th></tr>
+            </thead>
+            <tbody id="purchases-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Record Shop Expense -->
+        <div class="glass-panel stack-md">
+          <h3>Shop Expenses</h3>
+          <div class="glass-tile stack-sm">
+            <div class="grid-2">
+              <div class="field-group">
+                <label class="label-text" for="exp-cat">Category</label>
+                <select id="exp-cat" class="select input-compact">
+                  <option value="Rent">Shop Rent</option>
+                  <option value="Electricity &amp; Internet">Electricity &amp; Internet</option>
+                  <option value="Staff Salary">Staff Salary</option>
+                  <option value="Freight &amp; Packaging">Freight &amp; Packaging</option>
+                  <option value="Maintenance">Maintenance &amp; Misc</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="label-text" for="exp-amount">Amount (₹)</label>
+                <input type="number" id="exp-amount" class="input input-compact mono" min="1" step="0.01" placeholder="2500">
+              </div>
+            </div>
+            <div class="row-between">
+              <input type="text" id="exp-note" class="input input-compact" placeholder="Description (e.g., December shop rent)" style="flex:1;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="recordExpense()">Add Expense</button>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Date</th><th>Category</th><th>Note</th><th class="num">Amount</th></tr>
+            </thead>
+            <tbody id="expenses-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 6: REPORTS & GSTR-1 -->
+      <section id="tab-reports" class="stack-md hidden">
+        <div class="glass-panel row-between">
+          <div>
+            <h2>Financial Summaries &amp; GSTR-1 Export</h2>
+            <p class="muted" style="margin:0.2rem 0 0;font-size:0.875rem;">Live Profit &amp; Loss, Balance Sheet snapshot, and CA-ready GSTR-1 CSV export.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="exportGstr1Csv()">Download GSTR-1 CSV</button>
+        </div>
+
+        <div class="grid-2">
+          <!-- Profit & Loss -->
+          <div class="glass-panel stack-sm">
+            <h3>Profit &amp; Loss Statement</h3>
+            <table class="data-table">
+              <tbody id="pl-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Balance Sheet Summary -->
+          <div class="glass-panel stack-sm">
+            <h3>Balance Sheet Summary</h3>
+            <table class="data-table">
+              <tbody id="bs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: SYNC, BACKUP & SETTINGS -->
+      <section id="tab-sync" class="stack-md hidden">
+        <div class="grid-2">
+          <!-- AES-256-GCM Backup & Restore -->
+          <div class="glass-panel stack-md">
+            <div>
+              <h3>AES-256-GCM Encrypted .lekha Backup</h3>
+              <p class="muted" style="margin:0.2rem 0 0;font-size:0.85rem;">Encrypt your entire multi-store workspace with PBKDF2-SHA256 + AES-256-GCM before saving to disk.</p>
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="enc-passphrase">Encryption / Decryption Password *</label>
+              <input type="password" id="enc-passphrase" class="input" placeholder="Enter strong password">
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-primary btn-sm" onclick="exportEncryptedLekha()">Export Encrypted .lekha</button>
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                Restore / Smart Merge .lekha
+                <input type="file" id="restore-lekha-file" accept=".lekha,.json" onchange="handleEncryptedRestore(this)" style="display:none;">
+              </label>
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="restore-mode-select">Import Strategy</label>
+              <select id="restore-mode-select" class="select input-compact">
+                <option value="merge">Timestamp-Based Smart Merge (Keep newer records)</option>
+                <option value="replace">Replace Workspace Completely</option>
+              </select>
+            </div>
+            <div id="crypto-status-box" class="chip chip-neutral">Ready for encrypted backup or restore.</div>
+          </div>
+
+          <!-- 1-Click Linked Folder Sync (Google Drive / Local) -->
+          <div class="glass-panel stack-md">
+            <div>
+              <h3>1-Click Linked Folder Sync</h3>
+              <p class="muted" style="margin:0.2rem 0 0;font-size:0.85rem;">Link your local Google Drive / cloud-synced desktop folder to push &amp; pull delta-merged .lekha snapshots in one click.</p>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-primary btn-sm" onclick="linkSyncFolder()">Link Sync Folder</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="runOneClickFolderSync()">1-Click Sync Now</button>
+            </div>
+            <div id="folder-sync-status" class="glass-tile" style="font-size:0.85rem;">
+              No desktop folder linked yet. Click "Link Sync Folder" (uses File System Access API when permitted, or downloads a portable sync snapshot).
+            </div>
+
+            <hr style="border:0;border-top:1px solid var(--outline-variant);width:100%;">
+
+            <!-- Fast Delta Sync QR / Code Transfer -->
+            <div>
+              <h3>Fast Delta Sync (PC ↔ Phone)</h3>
+              <p class="muted" style="margin:0.2rem 0 0;font-size:0.85rem;">Transfer recent bills &amp; Bahi Khata changes offline via compact Delta Sync QR or Sync Code.</p>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-primary btn-sm" onclick="generateDeltaSyncCode()">Generate Delta QR &amp; Code</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openReceiveDeltaModal()">Receive / Merge Sync Code</button>
+            </div>
+            <div id="delta-sync-preview" class="hidden glass-tile stack-sm">
+              <div class="row-between">
+                <strong style="font-size:0.85rem;">Delta Sync Packet</strong>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyDeltaSyncCode()">Copy Code</button>
+              </div>
+              <div id="delta-qr-box" style="display:flex;justify-content:center;padding:var(--space-sm);background:var(--paper-bg);border-radius:var(--rounded-md);"></div>
+              <textarea id="delta-code-output" class="textarea mono" readonly style="font-size:0.75rem;min-height:64px;"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Profile & Appearance Settings -->
+        <div class="glass-panel stack-md">
+          <div class="row-between">
+            <h3>Active Business Profile &amp; Appearance</h3>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openAddBusinessWizard()">+ Add Another Store</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btn-delete-biz" onclick="handleDeleteBusinessClick(this)">Delete This Store</button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field-group">
+              <label class="label-text" for="edit-biz-name">Business Name</label>
+              <input type="text" id="edit-biz-name" class="input input-compact">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="edit-biz-gstin">GSTIN</label>
+              <input type="text" id="edit-biz-gstin" class="input input-compact mono" maxlength="15">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="edit-biz-state">State</label>
+              <select id="edit-biz-state" class="select input-compact"></select>
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="edit-biz-upi">Merchant UPI ID</label>
+              <input type="text" id="edit-biz-upi" class="input input-compact mono">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="edit-biz-phone">Store Phone</label>
+              <input type="tel" id="edit-biz-phone" class="input input-compact mono">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="edit-biz-address">Store Address</label>
+              <input type="text" id="edit-biz-address" class="input input-compact">
+            </div>
+          </div>
+
+          <div class="row-between">
+            <div class="row-wrap">
+              <div id="edit-logo-preview" style="width:40px;height:40px;border-radius:10px;border:1px solid var(--outline);display:flex;align-items:center;justify-content:center;background:var(--surface-container);overflow:hidden;"></div>
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                Update Store Logo
+                <input type="file" id="edit-logo-file" accept="image/*" onchange="handleLogoUpload(this, 'edit')" style="display:none;">
+              </label>
+              <span class="label-text" style="margin:0;">Accent Swatches:</span>
+              <div class="swatch-row">
+                <button type="button" class="swatch-btn swatch-blue" onclick="applyCustomAccent('#1a73e8')" aria-label="Gemini Blue"></button>
+                <button type="button" class="swatch-btn swatch-red" onclick="applyCustomAccent('#ef4444')" aria-label="Crimson Red"></button>
+                <button type="button" class="swatch-btn swatch-emerald" onclick="applyCustomAccent('#0d9488')" aria-label="Teal Emerald"></button>
+                <button type="button" class="swatch-btn swatch-indigo" onclick="applyCustomAccent('#4f46e5')" aria-label="Indigo"></button>
+                <button type="button" class="swatch-btn swatch-amber" onclick="applyCustomAccent('#d97706')" aria-label="Amber"></button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveProfileEdits()">Save Store Changes</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: WHATSAPP SHARE / BARCODE STICKER / DELTA MERGE -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="row-between">
+        <h3 id="modal-title">Share</h3>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modal-body" class="stack-md"></div>
+    </div>
+  </div>
+
+  <!-- INLINE TOAST -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, INDIAN STATES & I18N DICTIONARY
+    // =========================================================================
+    const INDIAN_STATES = [
+      { code: `01`, name: `Jammu and Kashmir` },
+      { code: `02`, name: `Himachal Pradesh` },
+      { code: `03`, name: `Punjab` },
+      { code: `04`, name: `Chandigarh` },
+      { code: `05`, name: `Uttarakhand` },
+      { code: `06`, name: `Haryana` },
+      { code: `07`, name: `Delhi` },
+      { code: `08`, name: `Rajasthan` },
+      { code: `09`, name: `Uttar Pradesh` },
+      { code: `10`, name: `Bihar` },
+      { code: `11`, name: `Sikkim` },
+      { code: `12`, name: `Arunachal Pradesh` },
+      { code: `13`, name: `Nagaland` },
+      { code: `14`, name: `Manipur` },
+      { code: `15`, name: `Mizoram` },
+      { code: `16`, name: `Tripura` },
+      { code: `17`, name: `Meghalaya` },
+      { code: `18`, name: `Assam` },
+      { code: `19`, name: `West Bengal` },
+      { code: `20`, name: `Jharkhand` },
+      { code: `21`, name: `Odisha` },
+      { code: `22`, name: `Chhattisgarh` },
+      { code: `23`, name: `Madhya Pradesh` },
+      { code: `24`, name: `Gujarat` },
+      { code: `26`, name: `Dadra and Nagar Haveli and Daman and Diu` },
+      { code: `27`, name: `Maharashtra` },
+      { code: `29`, name: `Karnataka` },
+      { code: `30`, name: `Goa` },
+      { code: `31`, name: `Lakshadweep` },
+      { code: `32`, name: `Kerala` },
+      { code: `33`, name: `Tamil Nadu` },
+      { code: `34`, name: `Puducherry` },
+      { code: `35`, name: `Andaman and Nicobar Islands` },
+      { code: `36`, name: `Telangana` },
+      { code: `37`, name: `Andhra Pradesh` },
+      { code: `38`, name: `Ladakh` }
+    ];
+
+    const I18N = {
+      en: {
+        subtitle: `Fast Counter Billing. Your Data, Your PC.`,
+        welcomeHeading: `Fast Counter Billing.\nYour Data, Your PC.`,
+        startSetup: `Set Up Your Store Details →`,
+        setupTitle: `Configure Your Store Profile`,
+        navBilling: `Counter Billing`,
+        navBills: `Saved Bills`,
+        navKhata: `Bahi Khata`,
+        navInventory: `Inventory & Barcodes`,
+        navPurchases: `Purchases & Expenses`,
+        navReports: `Reports & GSTR-1`,
+        navSync: `Sync & Settings`,
+        billingHeading: `Counter Billing`,
+        shareWa: `Share with WhatsApp`,
+        themeDark: `Dark + Red`,
+        themeLight: `White + Blue`
+      },
+      hi: {
+        subtitle: `तेज़ काउंटर बिलिंग। आपका डेटा, आपका पीसी।`,
+        welcomeHeading: `तेज़ काउंटर बिलिंग।\nआपका डेटा, आपका पीसी।`,
+        startSetup: `अपने स्टोर का विवरण भरें →`,
+        setupTitle: `अपने स्टोर की प्रोफ़ाइल सेट करें`,
+        navBilling: `काउंटर बिलिंग`,
+        navBills: `सेव्ड बिल्स`,
+        navKhata: `बही खाता`,
+        navInventory: `स्टॉक व बारकोड`,
+        navPurchases: `खरीद व खर्च`,
+        navReports: `रिपोर्ट व GSTR-1`,
+        navSync: `सिंक व सेटिंग्स`,
+        billingHeading: `काउंटर बिलिंग`,
+        shareWa: `WhatsApp पर भेजें`,
+        themeDark: `डार्क + लाल`,
+        themeLight: `सफेद + नीला`
+      }
+    };
+
+    // Runtime-only session cache for optional uploaded raster logos (never sent to setAppState)
+    const runtimeLogos = {};
+    let pendingSetupLogoSvg = ``;
+    let linkedDirHandle = null;
+    let toastTimer = null;
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    let appState = {
+      version: 1,
+      theme: `light`,
+      accent: `#1a73e8`,
+      lang: `en`,
+      activeBusinessId: null,
+      lastDeltaSyncAt: 0,
+      businesses: []
+    };
+
+    let currentBillDraft = null;
+    let previewTemplate = `a4`;
+
+    function uid(prefix) {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function todayIso() {
+      const d = new Date();
+      return d.toISOString().slice(0, 10);
+    }
+
+    function getActiveBusiness() {
+      if (!appState.businesses || !appState.businesses.length) return null;
+      return appState.businesses.find(b => b.id === appState.activeBusinessId && !b.deleted)
+        || appState.businesses.find(b => !b.deleted)
+        || null;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          showToast(`Sync notice: workspace state kept in active session.`);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. REAL QR CODE GENERATOR (ISO/IEC 18004 Byte Mode, Versions 1..10, ECC-L)
+    // =========================================================================
+    const QR = (function () {
+      const EXP = new Uint8Array(512);
+      const LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x;
+        LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[LOG[a] + LOG[b]];
+      }
+
+      function rsPoly(ecLen) {
+        let p = [1];
+        for (let i = 0; i < ecLen; i++) {
+          const next = new Array(p.length + 1).fill(0);
+          const root = EXP[i];
+          for (let j = 0; j < p.length; j++) {
+            next[j] ^= p[j];
+            next[j + 1] ^= gfMul(p[j], root);
+          }
+          p = next;
+        }
+        return p;
+      }
+
+      function rsRemainder(data, ecLen) {
+        const gen = rsPoly(ecLen);
+        const res = new Array(data.length + ecLen).fill(0);
+        for (let i = 0; i < data.length; i++) res[i] = data[i];
+        for (let i = 0; i < data.length; i++) {
+          const factor = res[i];
+          if (factor !== 0) {
+            for (let j = 0; j < gen.length; j++) {
+              res[i + j] ^= gfMul(gen[j], factor);
+            }
+          }
+        }
+        return res.slice(data.length);
+      }
+
+      // Version table for ECC-L: [version, totalCodewords, ecPerBlock, blocksG1, dataG1, blocksG2, dataG2, alignPos]
+      const VERSIONS = [
+        [1, 26, 7, 1, 19, 0, 0, []],
+        [2, 44, 10, 1, 34, 0, 0, [6, 18]],
+        [3, 70, 15, 1, 55, 0, 0, [6, 22]],
+        [4, 100, 20, 1, 80, 0, 0, [6, 26]],
+        [5, 134, 26, 1, 108, 0, 0, [6, 30]],
+        [6, 172, 18, 2, 68, 0, 0, [6, 34]],
+        [7, 196, 20, 2, 78, 0, 0, [6, 22, 38]],
+        [8, 242, 24, 2, 97, 0, 0, [6, 24, 42]],
+        [9, 292, 30, 2, 116, 0, 0, [6, 26, 46]],
+        [10, 346, 18, 2, 68, 2, 69, [6, 28, 50]]
+      ];
+
+      function encodeBytes(text) {
+        const bytes = new TextEncoder().encode(text);
+        let verInfo = null;
+        for (const v of VERSIONS) {
+          const totalData = v[3] * v[4] + v[5] * v[6];
+          const charCountBits = v[0] < 10 ? 8 : 16;
+          const capBytes = Math.floor((totalData * 8 - 4 - charCountBits) / 8);
+          if (bytes.length <= capBytes) {
+            verInfo = v;
+            break;
+          }
+        }
+        if (!verInfo) return null;
+
+        const [ver, , ecPerBlock, b1, d1, b2, d2, align] = verInfo;
+        const totalData = b1 * d1 + b2 * d2;
+        const bits = [];
+        function pushBits(val, len) {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        }
+
+        pushBits(4, 4); // Byte mode
+        pushBits(bytes.length, ver < 10 ? 8 : 16);
+        for (const b of bytes) pushBits(b, 8);
+
+        const maxBits = totalData * 8;
+        const termLen = Math.min(4, maxBits - bits.length);
+        pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const pads = [0xec, 0x11];
+        let pIdx = 0;
+        while (bits.length < maxBits) {
+          pushBits(pads[pIdx % 2], 8);
+          pIdx++;
+        }
+
+        const dataCW = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0;
+          for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          dataCW.push(b);
+        }
+
+        const blocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+        for (let i = 0; i < b1; i++) {
+          const blk = dataCW.slice(offset, offset + d1);
+          offset += d1;
+          blocks.push(blk);
+          ecBlocks.push(rsRemainder(blk, ecPerBlock));
+        }
+        for (let i = 0; i < b2; i++) {
+          const blk = dataCW.slice(offset, offset + d2);
+          offset += d2;
+          blocks.push(blk);
+          ecBlocks.push(rsRemainder(blk, ecPerBlock));
+        }
+
+        const finalBytes = [];
+        const maxD = Math.max(d1, d2);
+        for (let i = 0; i < maxD; i++) {
+          for (let b = 0; b < blocks.length; b++) {
+            if (i < blocks[b].length) finalBytes.push(blocks[b][i]);
+          }
+        }
+        for (let i = 0; i < ecPerBlock; i++) {
+          for (let b = 0; b < ecBlocks.length; b++) {
+            finalBytes.push(ecBlocks[b][i]);
+          }
+        }
+
+        const size = ver * 4 + 17;
+        const mat = Array.from({ length: size }, () => new Array(size).fill(-1));
+        const reserved = Array.from({ length: size }, () => new Array(size).fill(false));
+
+        function placeFinder(r0, c0) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = r0 + r, cc = c0 + c;
+              if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+              const inOuter = r === 0 || r === 6 || c === 0 || c === 6;
+              const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              const isDark = (r >= 0 && r <= 6 && c >= 0 && c <= 6) && (inOuter || inInner);
+              mat[rr][cc] = isDark ? 1 : 0;
+              reserved[rr][cc] = true;
+            }
+          }
+        }
+
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        // Alignment patterns
+        for (let i = 0; i < align.length; i++) {
+          for (let j = 0; j < align.length; j++) {
+            const r = align[i], c = align[j];
+            if (reserved[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.max(Math.abs(dr), Math.abs(dc)) === 2 || (dr === 0 && dc === 0);
+                mat[r + dr][c + dc] = dark ? 1 : 0;
+                reserved[r + dr][c + dc] = true;
+              }
+            }
+          }
+        }
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          const v = i % 2 === 0 ? 1 : 0;
+          if (!reserved[6][i]) { mat[6][i] = v; reserved[6][i] = true; }
+          if (!reserved[i][6]) { mat[i][6] = v; reserved[i][6] = true; }
+        }
+
+        // Dark module & reserve format info
+        mat[size - 8][8] = 1;
+        reserved[size - 8][8] = true;
+        for (let i = 0; i < 9; i++) {
+          if (i !== 6) {
+            reserved[8][i] = true;
+            reserved[i][8] = true;
+          }
+        }
+        for (let i = 0; i < 8; i++) {
+          reserved[8][size - 1 - i] = true;
+          reserved[size - 1 - i][8] = true;
+        }
+        if (ver >= 7) {
+          for (let i = 0; i < 6; i++) {
+            for (let j = 0; j < 3; j++) {
+              reserved[i][size - 11 + j] = true;
+              reserved[size - 11 + j][i] = true;
+            }
+          }
+        }
+
+        // Place data bits with mask 0 ((r + c) % 2 === 0)
+        const bitStream = [];
+        for (const byte of finalBytes) {
+          for (let i = 7; i >= 0; i--) bitStream.push((byte >> i) & 1);
+        }
+
+        let bitIdx = 0;
+        let up = true;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < size; step++) {
+            const r = up ? size - 1 - step : step;
+            for (let dc = 0; dc < 2; dc++) {
+              const c = col - dc;
+              if (!reserved[r][c]) {
+                const rawBit = bitIdx < bitStream.length ? bitStream[bitIdx++] : 0;
+                const maskBit = (r + c) % 2 === 0 ? 1 : 0;
+                mat[r][c] = rawBit ^ maskBit;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        // Format info for ECC-L (01) and Mask 0 (000) -> 15-bit BCH + mask 101010000010010 = 0x77c4
+        const fmt = 0x77c4;
+        for (let i = 0; i < 15; i++) {
+          const b = (fmt >> (14 - i)) & 1;
+          if (i < 6) mat[8][i] = b;
+          else if (i < 8) mat[8][i + 1] = b;
+          else mat[8][size - 15 + i] = b;
+
+          if (i < 8) mat[size - 1 - i][8] = b;
+          else if (i === 8) mat[7][8] = b;
+          else mat[14 - i][8] = b;
+        }
+
+        // Version info for ver >= 7 (18-bit Golay)
+        const VER_INFO_BITS = { 7: 0x07c94, 8: 0x085bc, 9: 0x09a99, 10: 0x0a4d3 };
+        if (ver >= 7 && VER_INFO_BITS[ver]) {
+          const vbits = VER_INFO_BITS[ver];
+          for (let i = 0; i < 18; i++) {
+            const b = (vbits >> i) & 1;
+            const r = Math.floor(i / 3);
+            const c = size - 11 + (i % 3);
+            mat[r][c] = b;
+            mat[c][r] = b;
+          }
+        }
+
+        return mat;
+      }
+
+      function toSvg(text, pxSize) {
+        const mat = encodeBytes(text);
+        if (!mat) {
+          return `<div style="font-size:0.75rem;color:#4b5563;padding:8px;border:1px dashed #9ca3af;border-radius:6px;">Data exceeds QR capacity — use copyable text code.</div>`;
+        }
+        const n = mat.length;
+        const quiet = 2;
+        const total = n + quiet * 2;
+        let pathD = ``;
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (mat[r][c] === 1) {
+              pathD += `M${c + quiet},${r + quiet}h1v1h-1z`;
+            }
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${pxSize}" height="${pxSize}" viewBox="0 0 ${total} ${total}" shape-rendering="crispEdges" role="img" aria-label="Scannable QR Code"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${pathD}" fill="#000000"/></svg>`;
+      }
+
+      return { toSvg };
+    })();
+
+    // =========================================================================
+    // 4. CODE-128B BARCODE SVG GENERATOR
+    // =========================================================================
+    const CODE128_PATTERNS = [
+      `212222`,`222122`,`222221`,`121223`,`121322`,`131222`,`122213`,`122312`,`132212`,`221213`,
+      `221312`,`231212`,`112232`,`122132`,`122231`,`113222`,`123122`,`123221`,`223211`,`221132`,
+      `221231`,`213212`,`223112`,`312131`,`311222`,`321122`,`321221`,`312212`,`322112`,`322211`,
+      `212123`,`212321`,`232121`,`111323`,`131123`,`131321`,`112313`,`132113`,`132311`,`211313`,
+      `231113`,`231311`,`112133`,`112331`,`132131`,`113123`,`113321`,`133121`,`313121`,`211331`,
+      `231131`,`213113`,`213311`,`213131`,`311123`,`311321`,`331121`,`312113`,`312311`,`332111`,
+      `314111`,`221411`,`431111`,`111224`,`111422`,`121124`,`121421`,`141122`,`141221`,`112214`,
+      `112412`,`122114`,`122411`,`142112`,`142211`,`241211`,`221114`,`413111`,`241112`,`134111`,
+      `111242`,`121142`,`121241`,`114212`,`124112`,`124211`,`411212`,`421112`,`421211`,`212141`,
+      `214121`,`412121`,`111143`,`111341`,`131141`,`114113`,`114311`,`411113`,`411311`,`113141`,
+      `114131`,`311141`,`411131`,`211412`,`211214`,`211232`,`2331112`
+    ];
+
+    function renderCode128Svg(text, heightPx) {
+      const clean = String(text || `LKH0001`).replace(/[^\x20-\x7e]/g, ``).slice(0, 24) || `LKH0001`;
+      const codes = [104]; // Start B
+      let checksum = 104;
+      for (let i = 0; i < clean.length; i++) {
+        const c = clean.charCodeAt(i) - 32;
+        codes.push(c);
+        checksum += c * (i + 1);
+      }
+      codes.push(checksum % 103);
+      codes.push(106); // Stop
+
+      let bars = [];
+      let x = 8;
+      for (const code of codes) {
+        const pat = CODE128_PATTERNS[code] || CODE128_PATTERNS[0];
+        for (let i = 0; i < pat.length; i++) {
+          const w = Number(pat[i]);
+          if (i % 2 === 0) {
+            bars.push(`<rect x="${x}" y="4" width="${w}" height="${heightPx}" fill="#000000"/>`);
+          }
+          x += w;
+        }
+      }
+      const totalW = x + 8;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW} ${heightPx + 22}" style="width:100%;max-width:240px;height:auto;background:#ffffff;border-radius:6px;padding:4px;" role="img" aria-label="Code-128 Barcode ${escapeHtml(clean)}">
+        <rect width="${totalW}" height="${heightPx + 22}" fill="#ffffff"/>
+        ${bars.join(``)}
+        <text x="${totalW / 2}" y="${heightPx + 17}" text-anchor="middle" font-family="monospace" font-size="11" fill="#000000">${escapeHtml(clean)}</text>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 5. INDIAN AMOUNT IN WORDS & FORMATTERS
+    // =========================================================================
+    function numberToIndianWords(num) {
+      const ones = [``, `One`, `Two`, `Three`, `Four`, `Five`, `Six`, `Seven`, `Eight`, `Nine`, `Ten`,
+        `Eleven`, `Twelve`, `Thirteen`, `Fourteen`, `Fifteen`, `Sixteen`, `Thirteen`, `Eighteen`, `Nineteen`];
+      ones[17] = `Seventeen`;
+      const tens = [``, ``, `Twenty`, `Thirty`, `Forty`, `Fifty`, `Sixty`, `Seventy`, `Eighty`, `Ninety`];
+
+      function twoDigits(n) {
+        if (n === 0) return ``;
+        if (n < 20) return ones[n];
+        return tens[Math.floor(n / 10)] + (n % 10 ? ` ` + ones[n % 10] : ``);
+      }
+
+      function threeDigits(n) {
+        if (n === 0) return ``;
+        if (n < 100) return twoDigits(n);
+        return ones[Math.floor(n / 100)] + ` Hundred` + (n % 100 ? ` ` + twoDigits(n % 100) : ``);
+      }
+
+      const abs = Math.abs(Number(num) || 0);
+      const rupees = Math.floor(abs);
+      const paise = Math.round((abs - rupees) * 100);
+
+      if (rupees === 0 && paise === 0) return `Rupees Zero Only`;
+
+      let words = ``;
+      const crores = Math.floor(rupees / 10000000);
+      const lakhs = Math.floor((rupees % 10000000) / 100000);
+      const thousands = Math.floor((rupees % 100000) / 1000);
+      const rest = rupees % 1000;
+
+      if (crores) words += `${twoDigits(crores)} Crore `;
+      if (lakhs) words += `${twoDigits(lakhs)} Lakh `;
+      if (thousands) words += `${twoDigits(thousands)} Thousand `;
+      if (rest) words += `${threeDigits(rest)} `;
+
+      let out = `Rupees ${words.trim()}`;
+      if (rupees === 0) out = `Rupees Zero`;
+      if (paise > 0) out += ` and ${twoDigits(paise)} Paise`;
+      return out + ` Only`;
+    }
+
+    function formatINR(val) {
+      const n = Number(val) || 0;
+      return `₹` + n.toLocaleString(`en-IN`, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    // =========================================================================
+    // 6. INITIALISATION, THEME, ACCENT & LANGUAGE
+    // =========================================================================
+    async function initApp() {
+      populateStateSelect(`setup-state`, `29`);
+      populateStateSelect(`bill-party-state`, `29`);
+      populateStateSelect(`edit-biz-state`, `29`);
+
+      let saved = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          saved = await window.notebookAppApi.getAppState();
+        } catch (err) {
+          saved = null;
+        }
+      }
+
+      if (saved && Array.isArray(saved.businesses)) {
+        appState = { ...appState, ...saved };
+      }
+
+      applyThemeAndAccent();
+      applyLanguageText();
+
+      const activeBiz = getActiveBusiness();
+      if (!activeBiz) {
+        showOnboardingScreen(1);
+      } else {
+        enterMainWorkspace();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function populateStateSelect(selectId, defaultCode) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      sel.innerHTML = INDIAN_STATES.map(s => `<option value="${s.code}">${s.code} - ${escapeHtml(s.name)}</option>`).join(``);
+      if (defaultCode) sel.value = defaultCode;
+    }
+
+    function autoDetectStateFromGstin(gstin, stateSelectId) {
+      const clean = String(gstin || ``).trim().toUpperCase();
+      if (clean.length >= 2) {
+        const code = clean.slice(0, 2);
+        const exists = INDIAN_STATES.some(s => s.code === code);
+        const sel = document.getElementById(stateSelectId);
+        if (exists && sel) sel.value = code;
+      }
+    }
+
+    function applyThemeAndAccent() {
+      const root = document.documentElement;
+      if (appState.theme === `dark`) {
+        root.setAttribute(`data-theme`, `dark`);
+      } else {
+        root.removeAttribute(`data-theme`);
+      }
+
+      const accent = appState.accent || (appState.theme === `dark` ? `#ef4444` : `#1a73e8`);
+      root.style.setProperty(`--primary`, accent);
+      root.style.setProperty(`--data-1`, accent);
+      root.style.setProperty(`--primary-container`, hexToRgba(accent, appState.theme === `dark` ? 0.18 : 0.12));
+      root.style.setProperty(`--on-primary-container`, appState.theme === `dark` ? `#ffffff` : accent);
+
+      const picker = document.getElementById(`accent-picker`);
+      if (picker) picker.value = accent;
+
+      const themeBtn = document.getElementById(`btn-theme-toggle`);
+      if (themeBtn) {
+        const dict = I18N[appState.lang] || I18N.en;
+        themeBtn.textContent = appState.theme === `dark` ? dict.themeLight : dict.themeDark;
+      }
+    }
+
+    function hexToRgba(hex, alpha) {
+      const h = String(hex || `#1a73e8`).replace(`#`, ``);
+      const r = parseInt(h.slice(0, 2), 16) || 26;
+      const g = parseInt(h.slice(2, 4), 16) || 115;
+      const b = parseInt(h.slice(4, 6), 16) || 232;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function toggleThemeMode() {
+      appState.theme = appState.theme === `dark` ? `light` : `dark`;
+      appState.accent = appState.theme === `dark` ? `#ef4444` : `#1a73e8`;
+      applyThemeAndAccent();
+      persistState();
+    }
+
+    function applyCustomAccent(hex) {
+      appState.accent = hex;
+      applyThemeAndAccent();
+      persistState();
+    }
+
+    function toggleLanguage() {
+      appState.lang = appState.lang === `en` ? `hi` : `en`;
+      applyLanguageText();
+      persistState();
+    }
+
+    function applyLanguageText() {
+      const dict = I18N[appState.lang] || I18N.en;
+      const map = [
+        [`brand-subtitle`, dict.subtitle],
+        [`btn-start-setup`, dict.startSetup],
+        [`setup-title`, dict.setupTitle],
+        [`nav-billing`, dict.navBilling],
+        [`nav-bills`, dict.navBills],
+        [`nav-khata`, dict.navKhata],
+        [`nav-inventory`, dict.navInventory],
+        [`nav-purchases`, dict.navPurchases],
+        [`nav-reports`, dict.navReports],
+        [`nav-sync`, dict.navSync],
+        [`billing-heading`, dict.billingHeading]
+      ];
+      for (const [id, text] of map) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      }
+      const wh = document.getElementById(`welcome-heading`);
+      if (wh) {
+        const parts = dict.welcomeHeading.split(`\n`);
+        wh.innerHTML = `${escapeHtml(parts[0])}<br>${escapeHtml(parts[1] || ``)}`;
+      }
+      const waBtn = document.getElementById(`btn-wa-counter`);
+      if (waBtn) {
+        const svg = waBtn.querySelector(`svg`);
+        waBtn.textContent = ` ${dict.shareWa}`;
+        if (svg) waBtn.prepend(svg);
+      }
+      const themeBtn = document.getElementById(`btn-theme-toggle`);
+      if (themeBtn) themeBtn.textContent = appState.theme === `dark` ? dict.themeLight : dict.themeDark;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById(`toast-banner`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add(`visible`);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove(`visible`), 3600);
+    }
+
+    // =========================================================================
+    // 7. ONBOARDING, LOGO UPLOAD & MULTI-BUSINESS PROFILES
+    // =========================================================================
+    function showOnboardingScreen(step) {
+      const onboard = document.getElementById(`onboarding-view`);
+      const main = document.getElementById(`main-workspace`);
+      const s1 = document.getElementById(`onboard-step-1`);
+      const s2 = document.getElementById(`onboard-step-2`);
+      const switcher = document.getElementById(`profile-switcher-wrap`);
+      if (onboard) onboard.classList.remove(`hidden`);
+      if (main) main.classList.add(`hidden`);
+      if (switcher && !getActiveBusiness()) switcher.classList.add(`hidden`);
+      if (s1) s1.classList.toggle(`hidden`, step !== 1);
+      if (s2) s2.classList.toggle(`hidden`, step !== 2);
+      renderLogoPreview(`setup`, ``);
+    }
+
+    function goToStoreSetupStep() {
+      showOnboardingScreen(2);
+    }
+
+    function backToWelcomeStep() {
+      if (getActiveBusiness()) {
+        enterMainWorkspace();
+      } else {
+        showOnboardingScreen(1);
+      }
+    }
+
+    function openAddBusinessWizard() {
+      const nameEl = document.getElementById(`setup-biz-name`);
+      const gstEl = document.getElementById(`setup-gstin`);
+      const upiEl = document.getElementById(`setup-upi`);
+      const phEl = document.getElementById(`setup-phone`);
+      const addrEl = document.getElementById(`setup-address`);
+      if (nameEl) nameEl.value = ``;
+      if (gstEl) gstEl.value = ``;
+      if (upiEl) upiEl.value = ``;
+      if (phEl) phEl.value = ``;
+      if (addrEl) addrEl.value = ``;
+      pendingSetupLogoSvg = ``;
+      showOnboardingScreen(2);
+    }
+
+    function makeInitialsLogoSvg(name) {
+      const initials = (String(name || `LK`).trim().split(/\s+/).slice(0, 2).map(w => w[0] || ``).join(``) || `LK`).toUpperCase();
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52"><rect width="52" height="52" rx="12" fill="#1a73e8"/><text x="26" y="33" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="20" fill="#ffffff">${escapeHtml(initials)}</text></svg>`;
+    }
+
+    function renderLogoPreview(mode, svgStr, runtimeImg) {
+      const box = document.getElementById(mode === `setup` ? `setup-logo-preview` : `edit-logo-preview`);
+      if (!box) return;
+      if (runtimeImg) {
+        box.innerHTML = `<img src="${runtimeImg}" alt="Shop Logo" style="width:100%;height:100%;object-fit:cover;">`;
+      } else if (svgStr) {
+        box.innerHTML = svgStr;
+      } else {
+        const nameVal = document.getElementById(mode === `setup` ? `setup-biz-name` : `edit-biz-name`);
+        box.innerHTML = makeInitialsLogoSvg(nameVal ? nameVal.value : `LK`);
+      }
+    }
+
+    function handleLogoUpload(input, mode) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      if (file.type === `image/svg+xml`) {
+        reader.onload = function () {
+          const rawSvg = String(reader.result || ``).trim();
+          if (rawSvg.includes(`<svg`)) {
+            if (mode === `setup`) {
+              pendingSetupLogoSvg = rawSvg;
+              renderLogoPreview(`setup`, rawSvg);
+            } else {
+              const biz = getActiveBusiness();
+              if (biz) {
+                biz.logoSvg = rawSvg;
+                biz.updatedAt = Date.now();
+                delete runtimeLogos[biz.id];
+                persistState();
+                renderLogoPreview(`edit`, rawSvg);
+                renderLiveInvoicePreview();
+              }
+            }
+            showToast(`Vector SVG shop logo applied.`);
+          }
+        };
+        reader.readAsText(file);
+      } else {
+        // Keep raster preview in runtime session memory (never persisted to setAppState)
+        // and generate a crisp monogram SVG fallback for cross-session persistence.
+        reader.onload = function () {
+          const dataUrl = String(reader.result || ``);
+          if (mode === `setup`) {
+            runtimeLogos.__pending = dataUrl;
+            renderLogoPreview(`setup`, ``, dataUrl);
+          } else {
+            const biz = getActiveBusiness();
+            if (biz) {
+              runtimeLogos[biz.id] = dataUrl;
+              biz.updatedAt = Date.now();
+              renderLogoPreview(`edit`, ``, dataUrl);
+              renderLiveInvoicePreview();
+            }
+          }
+          showToast(`Shop logo loaded for invoices and receipts.`);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function clearUploadedLogo(mode) {
+      if (mode === `setup`) {
+        pendingSetupLogoSvg = ``;
+        delete runtimeLogos.__pending;
+        renderLogoPreview(`setup`, ``);
+      }
+    }
+
+    function completeStoreSetup() {
+      const errEl = document.getElementById(`setup-error-banner`);
+      const name = (document.getElementById(`setup-biz-name`)?.value || ``).trim();
+      const gstin = (document.getElementById(`setup-gstin`)?.value || ``).trim().toUpperCase();
+      const stateCode = document.getElementById(`setup-state`)?.value || `29`;
+      const upiId = (document.getElementById(`setup-upi`)?.value || ``).trim();
+      const phone = (document.getElementById(`setup-phone`)?.value || ``).trim();
+      const address = (document.getElementById(`setup-address`)?.value || ``).trim();
+
+      if (!name) {
+        if (errEl) {
+          errEl.textContent = `Please enter your Business Name to continue.`;
+          errEl.classList.remove(`hidden`);
+        }
+        return;
+      }
+      if (gstin && !/^[0-9]{2}[A-Z0-9]{13}$/.test(gstin)) {
+        if (errEl) {
+          errEl.textContent = `GSTIN must be 15 alphanumeric characters (or leave blank if unregistered).`;
+          errEl.classList.remove(`hidden`);
+        }
+        return;
+      }
+      if (errEl) errEl.classList.add(`hidden`);
+
+      const newBizId = uid(`biz`);
+      if (runtimeLogos.__pending) {
+        runtimeLogos[newBizId] = runtimeLogos.__pending;
+        delete runtimeLogos.__pending;
+      }
+
+      const newBiz = createEmptyBusinessObject({
+        id: newBizId,
+        name,
+        gstin,
+        stateCode,
+        upiId,
+        phone,
+        address,
+        logoSvg: pendingSetupLogoSvg || makeInitialsLogoSvg(name)
+      });
+      pendingSetupLogoSvg = ``;
+
+      appState.businesses.push(newBiz);
+      appState.activeBusinessId = newBiz.id;
+      persistState();
+      enterMainWorkspace();
+      showToast(`Store "${name}" created.`);
+    }
+
+    function createEmptyBusinessObject(meta) {
+      return {
+        id: meta.id || uid(`biz`),
+        name: meta.name,
+        gstin: meta.gstin || ``,
+        stateCode: meta.stateCode || `29`,
+        upiId: meta.upiId || ``,
+        phone: meta.phone || ``,
+        address: meta.address || ``,
+        logoSvg: meta.logoSvg || makeInitialsLogoSvg(meta.name),
+        updatedAt: Date.now(),
+        deleted: false,
+        nextBillSeq: 1,
+        items: [],
+        parties: [],
+        khataTxns: [],
+        bills: [],
+        purchases: [],
+        expenses: []
+      };
+    }
+
+    function loadSampleWorkspace() {
+      const sampleBiz = createEmptyBusinessObject({
+        id: `biz_sample_${Date.now().toString(36)}`,
+        name: `Nandi Hardware & Electricals`,
+        gstin: `29AABCN4821M1Z2`,
+        stateCode: `29`,
+        upiId: `nandihardware@okicici`,
+        phone: `9845012345`,
+        address: `42 Commercial Street, Bengaluru, Karnataka`
+      });
+      sampleBiz.nextBillSeq = 4;
+      sampleBiz.items = [
+        { id: `itm_1`, name: `Philips LED Bulb 9W`, hsn: `8539`, barcode: `LKH1001`, salePrice: 120, costPrice: 82, gstRate: 18, stock: 45, minStock: 10, updatedAt: Date.now() },
+        { id: `itm_2`, name: `Anchor 6A Modular Switch`, hsn: `8536`, barcode: `LKH1002`, salePrice: 65, costPrice: 40, gstRate: 18, stock: 120, minStock: 20, updatedAt: Date.now() },
+        { id: `itm_3`, name: `Finolex 1.5 sqmm Wire (90m)`, hsn: `8544`, barcode: `LKH1003`, salePrice: 1650, costPrice: 1380, gstRate: 18, stock: 8, minStock: 10, updatedAt: Date.now() },
+        { id: `itm_4`, name: `Asian Paints Primer 4L`, hsn: `3208`, barcode: `LKH1004`, salePrice: 780, costPrice: 610, gstRate: 18, stock: 14, minStock: 5, updatedAt: Date.now() }
+      ];
+      sampleBiz.parties = [
+        { id: `pty_1`, name: `Raghavendra Builders`, phone: `9900112233`, role: `customer`, gstin: `29AADCR1122K1Z8`, stateCode: `29`, openingBalance: 4500, balance: 7140, lastDueDate: `2026-12-10`, updatedAt: Date.now() },
+        { id: `pty_2`, name: `Mehta Interiors Pune`, phone: `9822334455`, role: `customer`, gstin: `27AABCM9988L1Z1`, stateCode: `27`, openingBalance: 0, balance: 3250, lastDueDate: `2026-12-14`, updatedAt: Date.now() },
+        { id: `pty_3`, name: `Sri Lakshmi Electrical Distributors`, phone: `9880445566`, role: `supplier`, gstin: `29AABCS7766P1Z5`, stateCode: `29`, openingBalance: 0, balance: -5400, lastDueDate: `2026-12-18`, updatedAt: Date.now() }
+      ];
+      sampleBiz.bills = [
+        {
+          id: `bill_1`, docType: `Tax Invoice`, number: `INV-2026-0001`, date: `2026-12-10`,
+          partyId: `pty_1`, partyName: `Raghavendra Builders`, partyPhone: `9900112233`, partyState: `29`, partyGstin: `29AADCR1122K1Z8`,
+          items: [{ itemId: `itm_3`, name: `Finolex 1.5 sqmm Wire (90m)`, hsn: `8544`, qty: 2, rate: 1650, discPct: 0, gstRate: 18 }],
+          extraDisc: 0, roundOffEnabled: true, subtotal: 3300, cgst: 297, sgst: 297, igst: 0, roundOff: 0, grandTotal: 3894,
+          paymentMode: `Credit`, paidAmount: 1254, balanceDue: 2640, updatedAt: Date.now() - 86400000 * 10
+        },
+        {
+          id: `bill_2`, docType: `Quotation`, number: `QTN-2026-0002`, date: `2026-12-20`,
+          partyId: `pty_2`, partyName: `Mehta Interiors Pune`, partyPhone: `9822334455`, partyState: `27`, partyGstin: `27AABCM9988L1Z1`,
+          items: [{ itemId: `itm_1`, name: `Philips LED Bulb 9W`, hsn: `8539`, qty: 25, rate: 120, discPct: 5, gstRate: 18 }],
+          extraDisc: 0, roundOffEnabled: true, subtotal: 2850, cgst: 0, sgst: 0, igst: 513, roundOff: 0, grandTotal: 3363,
+          paymentMode: `UPI`, paidAmount: 0, balanceDue: 3363, updatedAt: Date.now() - 86400000 * 4
+        }
+      ];
+      sampleBiz.khataTxns = [
+        { id: `ktx_1`, date: `2026-12-10`, partyId: `pty_1`, partyName: `Raghavendra Builders`, type: `gave`, amount: 2640, note: `INV-2026-0001 Udhaar Balance`, updatedAt: Date.now() },
+        { id: `ktx_2`, date: `2026-12-14`, partyId: `pty_2`, partyName: `Mehta Interiors Pune`, type: `gave`, amount: 3250, note: `Site lighting supply`, updatedAt: Date.now() }
+      ];
+      sampleBiz.purchases = [
+        { id: `pur_1`, date: `2026-12-08`, supplier: `Sri Lakshmi Electrical Distributors`, itemName: `Finolex 1.5 sqmm Wire (90m)`, qty: 10, amount: 13800, updatedAt: Date.now() }
+      ];
+      sampleBiz.expenses = [
+        { id: `exp_1`, date: `2026-12-05`, category: `Rent`, note: `December Store Rent`, amount: 12000, updatedAt: Date.now() },
+        { id: `exp_2`, date: `2026-12-12`, category: `Electricity & Internet`, note: `BESCOM & Fibre Bill`, amount: 2150, updatedAt: Date.now() }
+      ];
+
+      appState.businesses.push(sampleBiz);
+      appState.activeBusinessId = sampleBiz.id;
+      persistState();
+      enterMainWorkspace();
+      showToast(`Loaded sample Indian shop workspace.`);
+    }
+
+    function enterMainWorkspace() {
+      const onboard = document.getElementById(`onboarding-view`);
+      const main = document.getElementById(`main-workspace`);
+      const switcher = document.getElementById(`profile-switcher-wrap`);
+      if (onboard) onboard.classList.add(`hidden`);
+      if (main) main.classList.remove(`hidden`);
+      if (switcher) switcher.classList.remove(`hidden`);
+
+      renderProfileSwitcher();
+      initNewBillDraft();
+      renderAllWorkspaceViews();
+    }
+
+    function renderProfileSwitcher() {
+      const sel = document.getElementById(`active-profile-select`);
+      if (!sel) return;
+      const activeList = appState.businesses.filter(b => !b.deleted);
+      sel.innerHTML = activeList.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`).join(``);
+      const cur = getActiveBusiness();
+      if (cur) sel.value = cur.id;
+    }
+
+    function switchBusinessProfile(bizId) {
+      appState.activeBusinessId = bizId;
+      persistState();
+      initNewBillDraft();
+      renderAllWorkspaceViews();
+      const biz = getActiveBusiness();
+      if (biz) showToast(`Switched to ${biz.name}`);
+    }
+
+    function renderAllWorkspaceViews() {
+      renderBillingCustomerOptions();
+      renderLineItems();
+      recalculateBillTotals();
+      renderSavedBillsTable();
+      renderKhataView();
+      renderInventoryTable();
+      renderPurchasesAndExpenses();
+      renderReportsView();
+      loadProfileIntoSettings();
+    }
+
+    function switchTab(tabId) {
+      const tabs = [`billing`, `bills`, `khata`, `inventory`, `purchases`, `reports`, `sync`];
+      for (const t of tabs) {
+        const sec = document.getElementById(`tab-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (sec) sec.classList.toggle(`hidden`, t !== tabId);
+        if (nav) nav.classList.toggle(`active`, t === tabId);
+      }
+      if (tabId === `reports`) renderReportsView();
+      if (tabId === `khata`) renderKhataView();
+      if (tabId === `bills`) renderSavedBillsTable();
+      if (tabId === `inventory`) renderInventoryTable();
+    }
+
+    // =========================================================================
+    // 8. COUNTER BILLING, GST CALCULATION & LIVE PREVIEW
+    // =========================================================================
+    function initNewBillDraft() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const seq = String(biz.nextBillSeq || 1).padStart(4, `0`);
+      currentBillDraft = {
+        id: null,
+        docType: `Tax Invoice`,
+        number: `INV-2026-${seq}`,
+        date: todayIso(),
+        partyId: ``,
+        partyName: `Cash Customer`,
+        partyPhone: ``,
+        partyState: biz.stateCode || `29`,
+        partyGstin: ``,
+        items: [{ itemId: ``, name: ``, hsn: ``, qty: 1, rate: 0, discPct: 0, gstRate: 18 }],
+        extraDisc: 0,
+        roundOffEnabled: true,
+        paymentMode: `UPI`,
+        paidAmount: 0
+      };
+      syncDraftToForm();
+    }
+
+    function syncDraftToForm() {
+      if (!currentBillDraft) return;
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setVal(`bill-doc-type`, currentBillDraft.docType);
+      setVal(`bill-number`, currentBillDraft.number);
+      setVal(`bill-date`, currentBillDraft.date);
+      setVal(`bill-customer-select`, currentBillDraft.partyId || ``);
+      setVal(`bill-party-name`, currentBillDraft.partyName);
+      setVal(`bill-party-phone`, currentBillDraft.partyPhone);
+      setVal(`bill-party-state`, currentBillDraft.partyState);
+      setVal(`bill-party-gstin`, currentBillDraft.partyGstin);
+      setVal(`bill-extra-disc`, currentBillDraft.extraDisc);
+      setVal(`bill-payment-mode`, currentBillDraft.paymentMode);
+      setVal(`bill-paid-amount`, currentBillDraft.paidAmount);
+      const ro = document.getElementById(`bill-roundoff-toggle`);
+      if (ro) ro.checked = currentBillDraft.roundOffEnabled !== false;
+      renderLineItems();
+      recalculateBillTotals();
+    }
+
+    function resetCurrentBill() {
+      initNewBillDraft();
+      showToast(`Started a fresh counter bill.`);
+    }
+
+    function onBillMetaChange() {
+      if (!currentBillDraft) return;
+      const biz = getActiveBusiness();
+      const docType = document.getElementById(`bill-doc-type`)?.value || `Tax Invoice`;
+      currentBillDraft.docType = docType;
+      const seq = String((biz && biz.nextBillSeq) || 1).padStart(4, `0`);
+      const prefixMap = {
+        'Tax Invoice': `INV`,
+        'Bill of Supply': `BOS`,
+        'Quotation': `QTN`,
+        'Delivery Challan': `DC`,
+        'Credit Note': `CN`,
+        'Debit Note': `DN`,
+        'Payment Receipt': `RCP`
+      };
+      if (!currentBillDraft.id) {
+        currentBillDraft.number = `${prefixMap[docType] || `DOC`}-2026-${seq}`;
+        const numEl = document.getElementById(`bill-number`);
+        if (numEl) numEl.value = currentBillDraft.number;
+      }
+      renderLineItems();
+      recalculateBillTotals();
+    }
+
+    function renderBillingCustomerOptions() {
+      const biz = getActiveBusiness();
+      const sel = document.getElementById(`bill-customer-select`);
+      if (!sel || !biz) return;
+      const customers = biz.parties.filter(p => !p.deleted && p.role === `customer`);
+      sel.innerHTML = `<option value="">Walk-in / New Customer</option>` +
+        customers.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (${escapeHtml(c.phone || ``)})</option>`).join(``);
+    }
+
+    function selectCustomerForBill(partyId) {
+      const biz = getActiveBusiness();
+      if (!biz || !currentBillDraft) return;
+      if (!partyId) {
+        currentBillDraft.partyId = ``;
+        return;
+      }
+      const party = biz.parties.find(p => p.id === partyId);
+      if (!party) return;
+      currentBillDraft.partyId = party.id;
+      currentBillDraft.partyName = party.name;
+      currentBillDraft.partyPhone = party.phone || ``;
+      currentBillDraft.partyState = party.stateCode || biz.stateCode;
+      currentBillDraft.partyGstin = party.gstin || ``;
+      syncDraftToForm();
+    }
+
+    function handleBarcodeEnter(ev) {
+      if (ev.key === `Enter`) {
+        ev.preventDefault();
+        addByBarcodeOrSearch();
+      }
+    }
+
+    function addByBarcodeOrSearch() {
+      const biz = getActiveBusiness();
+      const inp = document.getElementById(`quick-barcode-input`);
+      if (!biz || !inp || !currentBillDraft) return;
+      const q = inp.value.trim().toLowerCase();
+      if (!q) {
+        addBlankLineItem();
+        return;
+      }
+      const match = biz.items.find(it =>
+        !it.deleted && (String(it.barcode || ``).toLowerCase() === q || it.name.toLowerCase().includes(q))
+      );
+      if (!match) {
+        showToast(`No inventory item matched "${inp.value}".`);
+        return;
+      }
+      // If first line is empty, replace it; otherwise increment qty or push
+      const existingLine = currentBillDraft.items.find(l => l.itemId === match.id);
+      if (existingLine) {
+        existingLine.qty = (Number(existingLine.qty) || 0) + 1;
+      } else if (currentBillDraft.items.length === 1 && !currentBillDraft.items[0].name && Number(currentBillDraft.items[0].rate) === 0) {
+        currentBillDraft.items[0] = {
+          itemId: match.id, name: match.name, hsn: match.hsn || ``,
+          qty: 1, rate: Number(match.salePrice) || 0, discPct: 0, gstRate: Number(match.gstRate) || 0
+        };
+      } else {
+        currentBillDraft.items.push({
+          itemId: match.id, name: match.name, hsn: match.hsn || ``,
+          qty: 1, rate: Number(match.salePrice) || 0, discPct: 0, gstRate: Number(match.gstRate) || 0
+        });
+      }
+      inp.value = ``;
+      renderLineItems();
+      recalculateBillTotals();
+    }
+
+    function addBlankLineItem() {
+      if (!currentBillDraft) return;
+      currentBillDraft.items.push({ itemId: ``, name: ``, hsn: ``, qty: 1, rate: 0, discPct: 0, gstRate: 18 });
+      renderLineItems();
+      recalculateBillTotals();
+    }
+
+    function removeLineItem(idx) {
+      if (!currentBillDraft) return;
+      if (currentBillDraft.items.length <= 1) {
+        currentBillDraft.items[0] = { itemId: ``, name: ``, hsn: ``, qty: 1, rate: 0, discPct: 0, gstRate: 18 };
+      } else {
+        currentBillDraft.items.splice(idx, 1);
+      }
+      renderLineItems();
+      recalculateBillTotals();
+    }
+
+    function updateLineField(idx, field, value) {
+      if (!currentBillDraft || !currentBillDraft.items[idx]) return;
+      const line = currentBillDraft.items[idx];
+      if (field === `name` || field === `hsn`) {
+        line[field] = value;
+      } else {
+        line[field] = Math.max(0, Number(value) || 0);
+      }
+      recalculateBillTotals();
+      const rowAmtEl = document.getElementById(`line-amt-${idx}`);
+      if (rowAmtEl) rowAmtEl.textContent = formatINR(computeLineCalc(line, currentBillDraft.docType).lineTotal);
+    }
+
+    function pickInventoryItemForLine(idx, itemId) {
+      const biz = getActiveBusiness();
+      if (!biz || !currentBillDraft || !currentBillDraft.items[idx]) return;
+      const it = biz.items.find(x => x.id === itemId);
+      if (!it) return;
+      currentBillDraft.items[idx] = {
+        itemId: it.id,
+        name: it.name,
+        hsn: it.hsn || ``,
+        qty: currentBillDraft.items[idx].qty || 1,
+        rate: Number(it.salePrice) || 0,
+        discPct: currentBillDraft.items[idx].discPct || 0,
+        gstRate: Number(it.gstRate) || 0
+      };
+      renderLineItems();
+      recalculateBillTotals();
+    }
+
+    function renderLineItems() {
+      const container = document.getElementById(`line-items-container`);
+      const biz = getActiveBusiness();
+      if (!container || !currentBillDraft || !biz) return;
+      const isTaxExempt = currentBillDraft.docType === `Bill of Supply` || currentBillDraft.docType === `Payment Receipt`;
+      const itemOptions = biz.items.filter(i => !i.deleted)
+        .map(i => `<option value="${i.id}">${escapeHtml(i.name)} (₹${i.salePrice})</option>`).join(``);
+
+      container.innerHTML = currentBillDraft.items.map((line, idx) => {
+        const calc = computeLineCalc(line, currentBillDraft.docType);
+        return `
+          <div class="line-item-row">
+            <div class="line-cell-item">
+              <span class="line-cell-label">Item / HSN</span>
+              <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,0.7fr);gap:4px;">
+                <input type="text" class="input input-compact" placeholder="Item description" value="${escapeHtml(line.name)}" oninput="updateLineField(${idx}, 'name', this.value)">
+                <input type="text" class="input input-compact mono" placeholder="HSN" value="${escapeHtml(line.hsn)}" oninput="updateLineField(${idx}, 'hsn', this.value)">
+              </div>
+              ${biz.items.length ? `<select class="select input-compact" style="margin-top:4px;font-size:0.78rem;min-height:30px;padding-block:2px;" onchange="pickInventoryItemForLine(${idx}, this.value)" aria-label="Pick from inventory"><option value="">Quick pick from inventory…</option>${itemOptions}</select>` : ``}
+            </div>
+            <div>
+              <span class="line-cell-label">Qty</span>
+              <input type="number" class="input input-compact mono" min="0.01" step="1" value="${line.qty}" oninput="updateLineField(${idx}, 'qty', this.value)">
+            </div>
+            <div>
+              <span class="line-cell-label">Rate (₹)</span>
+              <input type="number" class="input input-compact mono" min="0" step="0.01" value="${line.rate}" oninput="updateLineField(${idx}, 'rate', this.value)">
+            </div>
+            <div>
+              <span class="line-cell-label">Disc %</span>
+              <input type="number" class="input input-compact mono" min="0" max="100" step="0.5" value="${line.discPct}" oninput="updateLineField(${idx}, 'discPct', this.value)">
+            </div>
+            <div>
+              <span class="line-cell-label">GST %</span>
+              <select class="select input-compact mono" ${isTaxExempt ? `disabled` : ``} onchange="updateLineField(${idx}, 'gstRate', this.value)">
+                ${[0, 5, 12, 18, 28].map(r => `<option value="${r}" ${Number(line.gstRate) === r && !isTaxExempt ? `selected` : ``}>${isTaxExempt ? 0 : r}%</option>`).join(``)}
+              </select>
+            </div>
+            <div class="line-cell-amount">
+              <span class="line-cell-label">Amount</span>
+              <div class="line-amount-box" id="line-amt-${idx}">${formatINR(calc.lineTotal)}</div>
+            </div>
+            <div class="line-cell-del">
+              <button type="button" class="icon-btn" onclick="removeLineItem(${idx})" title="Remove line" aria-label="Remove line item">✕</button>
+            </div>
+          </div>`;
+      }).join(``);
+    }
+
+    function computeLineCalc(line, docType) {
+      const qty = Math.max(0, Number(line.qty) || 0);
+      const rate = Math.max(0, Number(line.rate) || 0);
+      const discPct = Math.min(100, Math.max(0, Number(line.discPct) || 0));
+      const isTaxExempt = docType === `Bill of Supply` || docType === `Payment Receipt`;
+      const gstRate = isTaxExempt ? 0 : Math.max(0, Number(line.gstRate) || 0);
+      const gross = qty * rate;
+      const discAmt = gross * (discPct / 100);
+      const taxable = gross - discAmt;
+      const taxAmt = taxable * (gstRate / 100);
+      return { taxable, taxAmt, lineTotal: taxable + taxAmt, gstRate };
+    }
+
+    function computeBillSummary(draft, bizStateCode) {
+      const partyState = document.getElementById(`bill-party-state`)?.value || draft.partyState || bizStateCode;
+      const isInterState = String(partyState) !== String(bizStateCode);
+      let subtotal = 0, totalTax = 0;
+
+      for (const line of draft.items) {
+        const c = computeLineCalc(line, draft.docType);
+        subtotal += c.taxable;
+        totalTax += c.taxAmt;
+      }
+
+      const extraDisc = Math.max(0, Number(document.getElementById(`bill-extra-disc`)?.value) || 0);
+      const discRatio = subtotal > 0 ? Math.max(0, (subtotal - extraDisc) / subtotal) : 1;
+      const adjTax = totalTax * discRatio;
+      const rawTotal = Math.max(0, subtotal - extraDisc) + adjTax;
+
+      const roChecked = document.getElementById(`bill-roundoff-toggle`)?.checked !== false;
+      const grandTotal = roChecked ? Math.round(rawTotal) : Number(rawTotal.toFixed(2));
+      const roundOff = Number((grandTotal - rawTotal).toFixed(2));
+
+      const cgst = isInterState ? 0 : Number((adjTax / 2).toFixed(2));
+      const sgst = isInterState ? 0 : Number((adjTax / 2).toFixed(2));
+      const igst = isInterState ? Number(adjTax.toFixed(2)) : 0;
+
+      return {
+        isInterState,
+        subtotal: Number(subtotal.toFixed(2)),
+        extraDisc,
+        cgst,
+        sgst,
+        igst,
+        roundOff,
+        grandTotal
+      };
+    }
+
+    function onPaymentModeChange() {
+      if (!currentBillDraft) return;
+      const mode = document.getElementById(`bill-payment-mode`)?.value || `UPI`;
+      const paidEl = document.getElementById(`bill-paid-amount`);
+      const biz = getActiveBusiness();
+      if (!biz || !paidEl) return;
+      const summary = computeBillSummary(currentBillDraft, biz.stateCode);
+      paidEl.value = mode === `Credit` ? `0` : String(summary.grandTotal);
+      renderLiveInvoicePreview();
+    }
+
+    function recalculateBillTotals() {
+      const biz = getActiveBusiness();
+      if (!biz || !currentBillDraft) return;
+      const summary = computeBillSummary(currentBillDraft, biz.stateCode);
+
+      const badge = document.getElementById(`tax-regime-badge`);
+      if (badge) {
+        badge.textContent = currentBillDraft.docType === `Bill of Supply`
+          ? `Bill of Supply · Tax-Exempt Mode`
+          : summary.isInterState
+            ? `Inter-State Supply · IGST Applied`
+            : `Intra-State Supply · CGST + SGST Split`;
+      }
+
+      const totEl = document.getElementById(`editor-grand-total`);
+      if (totEl) totEl.textContent = formatINR(summary.grandTotal);
+
+      const mode = document.getElementById(`bill-payment-mode`)?.value || `UPI`;
+      const paidEl = document.getElementById(`bill-paid-amount`);
+      if (paidEl && mode !== `Credit`) {
+        paidEl.value = String(summary.grandTotal);
+      }
+      renderLiveInvoicePreview();
+    }
+
+    function readDraftFromInputs() {
+      const biz = getActiveBusiness();
+      if (!biz || !currentBillDraft) return null;
+      currentBillDraft.docType = document.getElementById(`bill-doc-type`)?.value || `Tax Invoice`;
+      currentBillDraft.number = (document.getElementById(`bill-number`)?.value || `INV-001`).trim();
+      currentBillDraft.date = document.getElementById(`bill-date`)?.value || todayIso();
+      currentBillDraft.partyName = (document.getElementById(`bill-party-name`)?.value || `Cash Customer`).trim();
+      currentBillDraft.partyPhone = (document.getElementById(`bill-party-phone`)?.value || ``).trim();
+      currentBillDraft.partyState = document.getElementById(`bill-party-state`)?.value || biz.stateCode;
+      currentBillDraft.partyGstin = (document.getElementById(`bill-party-gstin`)?.value || ``).trim().toUpperCase();
+      currentBillDraft.extraDisc = Math.max(0, Number(document.getElementById(`bill-extra-disc`)?.value) || 0);
+      currentBillDraft.roundOffEnabled = document.getElementById(`bill-roundoff-toggle`)?.checked !== false;
+      currentBillDraft.paymentMode = document.getElementById(`bill-payment-mode`)?.value || `UPI`;
+      currentBillDraft.paidAmount = Math.max(0, Number(document.getElementById(`bill-paid-amount`)?.value) || 0);
+      return currentBillDraft;
+    }
+
+    function setPreviewTemplate(tpl) {
+      previewTemplate = tpl;
+      const paper = document.getElementById(`invoice-preview-paper`);
+      if (paper) {
+        paper.classList.remove(`tpl-a4`, `tpl-80`, `tpl-58`);
+        paper.classList.add(`tpl-${tpl}`);
+      }
+      for (const k of [`a4`, `80`, `58`]) {
+        const btn = document.getElementById(`tpl-btn-${k}`);
+        if (btn) {
+          btn.classList.toggle(`btn-primary`, k === tpl);
+          btn.classList.toggle(`btn-secondary`, k !== tpl);
+        }
+      }
+      renderLiveInvoicePreview();
+    }
+
+    function renderLiveInvoicePreview() {
+      const paper = document.getElementById(`invoice-preview-paper`);
+      const biz = getActiveBusiness();
+      const draft = readDraftFromInputs();
+      if (!paper || !biz || !draft) return;
+
+      const summary = computeBillSummary(draft, biz.stateCode);
+      const bizStateName = INDIAN_STATES.find(s => s.code === biz.stateCode)?.name || ``;
+      const partyStateName = INDIAN_STATES.find(s => s.code === draft.partyState)?.name || ``;
+      const isThermal = previewTemplate === `80` || previewTemplate === `58`;
+
+      const logoHtml = runtimeLogos[biz.id]
+        ? `<img src="${runtimeLogos[biz.id]}" alt="Logo" style="width:42px;height:42px;object-fit:cover;border-radius:8px;">`
+        : (biz.logoSvg || makeInitialsLogoSvg(biz.name));
+
+      const upiUri = biz.upiId
+        ? `upi://pay?pa=${encodeURIComponent(biz.upiId)}&pn=${encodeURIComponent(biz.name)}&am=${summary.grandTotal.toFixed(2)}&cu=INR&tn=${encodeURIComponent(draft.number)}`
+        : ``;
+      const qrSvg = upiUri ? QR.toSvg(upiUri, isThermal ? 84 : 96) : ``;
+
+      const rowsHtml = draft.items.filter(l => l.name || Number(l.rate) > 0).map((l, i) => {
+        const c = computeLineCalc(l, draft.docType);
+        return `<tr>
+          <td>${i + 1}. ${escapeHtml(l.name || `Item`)}${!isThermal && l.hsn ? `<br><span style="color:#6b7280;font-size:0.8em;">HSN: ${escapeHtml(l.hsn)}</span>` : ``}</td>
+          <td class="num">${l.qty}</td>
+          <td class="num">${Number(l.rate).toFixed(2)}</td>
+          ${!isThermal ? `<td class="num">${c.gstRate}%</td>` : ``}
+          <td class="num">${c.lineTotal.toFixed(2)}</td>
+        </tr>`;
+      }).join(``) || `<tr><td colspan="${isThermal ? 4 : 5}" style="text-align:center;color:#6b7280;">Add line items on the left to preview…</td></tr>`;
+
+      paper.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:2px solid #111827;padding-bottom:8px;${isThermal ? `flex-direction:column;text-align:center;align-items:center;` : ``}">
+          <div style="display:flex;gap:10px;align-items:center;${isThermal ? `flex-direction:column;` : ``}">
+            <div style="width:42px;height:42px;flex-shrink:0;">${logoHtml}</div>
+            <div>
+              <div style="font-weight:700;font-size:${isThermal ? `1em` : `1.15em`};">${escapeHtml(biz.name)}</div>
+              ${biz.address ? `<div style="font-size:0.78em;color:#4b5563;">${escapeHtml(biz.address)}</div>` : ``}
+              <div style="font-size:0.78em;color:#4b5563;">State: ${escapeHtml(bizStateName)} (${biz.stateCode})${biz.gstin ? ` · GSTIN: ${escapeHtml(biz.gstin)}` : ``}</div>
+            </div>
+          </div>
+          <div style="text-align:${isThermal ? `center` : `right`};">
+            <div style="font-weight:700;font-size:0.95em;text-transform:uppercase;">${escapeHtml(draft.docType)}</div>
+            <div class="mono" style="font-size:0.82em;">#${escapeHtml(draft.number)}</div>
+            <div class="mono" style="font-size:0.78em;color:#4b5563;">${escapeHtml(draft.date)}</div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;gap:8px;padding-block:6px;font-size:0.82em;border-bottom:1px solid #e5e7eb;flex-wrap:wrap;">
+          <div><strong>Bill To:</strong> ${escapeHtml(draft.partyName)}${draft.partyPhone ? ` (${escapeHtml(draft.partyPhone)})` : ``}</div>
+          <div>POS: ${escapeHtml(partyStateName)} (${draft.partyState})${draft.partyGstin ? ` · GSTIN: ${escapeHtml(draft.partyGstin)}` : ``}</div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="num">Qty</th>
+              <th class="num">Rate</th>
+              ${!isThermal ? `<th class="num">GST</th>` : ``}
+              <th class="num">Total</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+
+        <div style="display:grid;grid-template-columns:${isThermal ? `1fr` : `1fr auto`};gap:12px;align-items:end;border-top:1.5px solid #111827;padding-top:8px;">
+          <div style="font-size:0.8em;">
+            <div style="display:flex;justify-content:space-between;"><span>Taxable Subtotal:</span><span class="mono">${formatINR(summary.subtotal)}</span></div>
+            ${summary.extraDisc > 0 ? `<div style="display:flex;justify-content:space-between;"><span>Extra Discount:</span><span class="mono">-${formatINR(summary.extraDisc)}</span></div>` : ``}
+            ${summary.cgst > 0 ? `<div style="display:flex;justify-content:space-between;"><span>CGST:</span><span class="mono">${formatINR(summary.cgst)}</span></div>` : ``}
+            ${summary.sgst > 0 ? `<div style="display:flex;justify-content:space-between;"><span>SGST:</span><span class="mono">${formatINR(summary.sgst)}</span></div>` : ``}
+            ${summary.igst > 0 ? `<div style="display:flex;justify-content:space-between;"><span>IGST:</span><span class="mono">${formatINR(summary.igst)}</span></div>` : ``}
+            ${summary.roundOff !== 0 ? `<div style="display:flex;justify-content:space-between;"><span>Round Off:</span><span class="mono">${summary.roundOff > 0 ? `+` : ``}${summary.roundOff.toFixed(2)}</span></div>` : ``}
+            <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.15em;margin-top:4px;border-top:1px solid #d1d5db;padding-top:4px;">
+              <span>Grand Total:</span><span class="mono">${formatINR(summary.grandTotal)}</span>
+            </div>
+            <div style="font-size:0.82em;color:#374151;margin-top:4px;"><strong>In Words:</strong> ${escapeHtml(numberToIndianWords(summary.grandTotal))}</div>
+            <div style="font-size:0.82em;color:#374151;margin-top:2px;">Paid (${escapeHtml(draft.paymentMode)}): <span class="mono">${formatINR(draft.paidAmount)}</span> · Balance: <span class="mono">${formatINR(Math.max(0, summary.grandTotal - draft.paidAmount))}</span></div>
+          </div>
+
+          ${upiUri ? `
+            <div style="text-align:center;">
+              ${qrSvg}
+              <div style="font-size:0.72em;font-weight:600;">Scan &amp; Pay via UPI</div>
+              <div class="mono" style="font-size:0.68em;color:#4b5563;">${escapeHtml(biz.upiId)}</div>
+            </div>
+          ` : `<div style="font-size:0.72em;color:#6b7280;">Add UPI ID in Settings for payment QR.</div>`}
+        </div>
+        <div style="text-align:center;font-size:0.72em;color:#6b7280;margin-top:8px;border-top:1px dashed #d1d5db;padding-top:6px;">
+          Thank you for your business · Generated offline with Lekha
+        </div>
+      `;
+    }
+
+    function printCurrentInvoice() {
+      renderLiveInvoicePreview();
+      window.print();
+    }
+
+    // =========================================================================
+    // 9. SAVE BILL, AUTO STOCK DEDUCTION & SAVED BILLS LIST
+    // =========================================================================
+    function saveCurrentBill() {
+      const biz = getActiveBusiness();
+      const draft = readDraftFromInputs();
+      if (!biz || !draft) return;
+
+      const validLines = draft.items.filter(l => l.name.trim() || Number(l.rate) > 0);
+      if (!validLines.length) {
+        showToast(`Please add at least one item before saving.`);
+        return;
+      }
+
+      const summary = computeBillSummary(draft, biz.stateCode);
+      const balanceDue = Number(Math.max(0, summary.grandTotal - draft.paidAmount).toFixed(2));
+      const isNew = !draft.id;
+
+      const billObj = {
+        id: draft.id || uid(`bill`),
+        docType: draft.docType,
+        number: draft.number,
+        date: draft.date,
+        partyId: draft.partyId || ``,
+        partyName: draft.partyName,
+        partyPhone: draft.partyPhone,
+        partyState: draft.partyState,
+        partyGstin: draft.partyGstin,
+        items: validLines.map(l => ({ ...l })),
+        extraDisc: summary.extraDisc,
+        roundOffEnabled: draft.roundOffEnabled,
+        subtotal: summary.subtotal,
+        cgst: summary.cgst,
+        sgst: summary.sgst,
+        igst: summary.igst,
+        roundOff: summary.roundOff,
+        grandTotal: summary.grandTotal,
+        paymentMode: draft.paymentMode,
+        paidAmount: draft.paidAmount,
+        balanceDue,
+        updatedAt: Date.now(),
+        deleted: false
+      };
+
+      if (isNew) {
+        biz.bills.unshift(billObj);
+        biz.nextBillSeq = (biz.nextBillSeq || 1) + 1;
+
+        // Auto stock deduction for Tax Invoice, Bill of Supply, Delivery Challan
+        if (billObj.docType === `Tax Invoice` || billObj.docType === `Bill of Supply` || billObj.docType === `Delivery Challan`) {
+          for (const line of billObj.items) {
+            if (line.itemId) {
+              const inv = biz.items.find(x => x.id === line.itemId);
+              if (inv) {
+                inv.stock = Number(inv.stock || 0) - Number(line.qty || 0);
+                inv.updatedAt = Date.now();
+              }
+            }
+          }
+        }
+
+        // Auto Bahi Khata update if balanceDue > 0 and not Quotation
+        if (balanceDue > 0 && billObj.docType !== `Quotation`) {
+          let party = billObj.partyId ? biz.parties.find(p => p.id === billObj.partyId) : null;
+          if (!party && billObj.partyName && billObj.partyName !== `Cash Customer`) {
+            party = {
+              id: uid(`pty`),
+              name: billObj.partyName,
+              phone: billObj.partyPhone || ``,
+              role: `customer`,
+              gstin: billObj.partyGstin || ``,
+              stateCode: billObj.partyState || biz.stateCode,
+              openingBalance: 0,
+              balance: 0,
+              lastDueDate: billObj.date,
+              updatedAt: Date.now(),
+              deleted: false
+            };
+            biz.parties.push(party);
+            billObj.partyId = party.id;
+          }
+          if (party) {
+            party.balance = Number((Number(party.balance || 0) + balanceDue).toFixed(2));
+            party.lastDueDate = billObj.date;
+            party.updatedAt = Date.now();
+            biz.khataTxns.unshift({
+              id: uid(`ktx`),
+              date: billObj.date,
+              partyId: party.id,
+              partyName: party.name,
+              type: `gave`,
+              amount: balanceDue,
+              note: `${billObj.number} (${billObj.docType})`,
+              updatedAt: Date.now()
+            });
+          }
+        }
+      } else {
+        const idx = biz.bills.findIndex(b => b.id === billObj.id);
+        if (idx !== -1) biz.bills[idx] = billObj;
+      }
+
+      biz.updatedAt = Date.now();
+      persistState();
+      currentBillDraft = { ...billObj, items: billObj.items.map(x => ({ ...x })) };
+      renderAllWorkspaceViews();
+      showToast(`Saved ${billObj.docType} #${billObj.number}.`);
+    }
+
+    function renderSavedBillsTable() {
+      const biz = getActiveBusiness();
+      const tbody = document.getElementById(`saved-bills-tbody`);
+      if (!biz || !tbody) return;
+      const filterType = document.getElementById(`bills-filter-type`)?.value || `ALL`;
+      const q = (document.getElementById(`bills-search-input`)?.value || ``).trim().toLowerCase();
+
+      const rows = biz.bills.filter(b => {
+        if (b.deleted) return false;
+        if (filterType !== `ALL` && b.docType !== filterType) return false;
+        if (q && !b.number.toLowerCase().includes(q) && !(b.partyName || ``).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center;padding:1.5rem;">No saved documents match your filter. Create a bill in Counter Billing.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(b => `
+        <tr>
+          <td class="mono" style="font-weight:600;">${escapeHtml(b.number)}</td>
+          <td class="hide-sm"><span class="chip ${b.docType === `Quotation` ? `chip-warning` : `chip-neutral`}">${escapeHtml(b.docType)}</span></td>
+          <td>${escapeHtml(b.partyName)}${b.partyPhone ? `<div class="muted mono" style="font-size:0.75rem;">${escapeHtml(b.partyPhone)}</div>` : ``}</td>
+          <td class="hide-sm mono">${escapeHtml(b.date)}</td>
+          <td class="num">${formatINR(b.grandTotal)}</td>
+          <td class="num" style="color:${b.balanceDue > 0 ? `var(--error)` : `var(--positive)`};">${formatINR(b.balanceDue)}</td>
+          <td style="text-align:right;">
+            <div class="row-wrap" style="justify-content:flex-end;">
+              ${b.docType === `Quotation` ? `<button type="button" class="btn btn-primary btn-sm" onclick="convertQuotationToInvoice('${b.id}')">Convert to Invoice</button>` : ``}
+              <button type="button" class="btn btn-whatsapp btn-sm" onclick="openWhatsAppShareModalForBill('${b.id}')">Share with WhatsApp</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadBillIntoEditor('${b.id}')">Open</button>
+            </div>
+          </td>
+        </tr>
+      `).join(``);
+    }
+
+    function loadBillIntoEditor(billId) {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const b = biz.bills.find(x => x.id === billId);
+      if (!b) return;
+      currentBillDraft = { ...b, items: b.items.map(l => ({ ...l })) };
+      syncDraftToForm();
+      switchTab(`billing`);
+      showToast(`Loaded ${b.number} into Counter Billing.`);
+    }
+
+    function convertQuotationToInvoice(billId) {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const q = biz.bills.find(x => x.id === billId);
+      if (!q) return;
+      const seq = String(biz.nextBillSeq || 1).padStart(4, `0`);
+      biz.nextBillSeq = (biz.nextBillSeq || 1) + 1;
+
+      const inv = {
+        ...q,
+        id: uid(`bill`),
+        docType: `Tax Invoice`,
+        number: `INV-2026-${seq}`,
+        date: todayIso(),
+        updatedAt: Date.now()
+      };
+      biz.bills.unshift(inv);
+
+      // Deduct inventory on converted Tax Invoice
+      for (const line of inv.items) {
+        if (line.itemId) {
+          const item = biz.items.find(i => i.id === line.itemId);
+          if (item) {
+            item.stock = Number(item.stock || 0) - Number(line.qty || 0);
+            item.updatedAt = Date.now();
+          }
+        }
+      }
+
+      biz.updatedAt = Date.now();
+      persistState();
+      currentBillDraft = { ...inv, items: inv.items.map(l => ({ ...l })) };
+      syncDraftToForm();
+      renderAllWorkspaceViews();
+      switchTab(`billing`);
+      showToast(`Converted Quotation ${q.number} to Tax Invoice ${inv.number}.`);
+    }
+
+    // =========================================================================
+    // 10. WHATSAPP SHARING (BILL SUMMARY & BAHI KHATA REMINDERS)
+    // =========================================================================
+    function formatWaPhone(phone) {
+      const digits = String(phone || ``).replace(/\D/g, ``);
+      if (!digits) return ``;
+      return digits.length === 10 ? `91${digits}` : digits;
+    }
+
+    function openWhatsAppShareForCurrentBill() {
+      const biz = getActiveBusiness();
+      const draft = readDraftFromInputs();
+      if (!biz || !draft) return;
+      const summary = computeBillSummary(draft, biz.stateCode);
+      const pseudoBill = {
+        ...draft,
+        grandTotal: summary.grandTotal,
+        balanceDue: Math.max(0, summary.grandTotal - draft.paidAmount)
+      };
+      showWhatsAppModal(`Share Bill via WhatsApp`, buildBillWhatsAppMessage(biz, pseudoBill), draft.partyPhone);
+    }
+
+    function openWhatsAppShareModalForBill(billId) {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const b = biz.bills.find(x => x.id === billId);
+      if (!b) return;
+      showWhatsAppModal(`Share ${b.number} via WhatsApp`, buildBillWhatsAppMessage(biz, b), b.partyPhone);
+    }
+
+    function buildBillWhatsAppMessage(biz, bill) {
+      const linesText = (bill.items || []).filter(l => l.name || l.rate > 0)
+        .map((l, idx) => `${idx + 1}. ${l.name || `Item`} × ${l.qty} = ${formatINR(computeLineCalc(l, bill.docType).lineTotal)}`)
+        .join(`\n`);
+      const upiLine = biz.upiId ? `\nUPI ID: ${biz.upiId}` : ``;
+      return `*${biz.name}*${biz.gstin ? ` (GSTIN: ${biz.gstin})` : ``}\n${bill.docType} #${bill.number} · ${bill.date}\nCustomer: ${bill.partyName}\n\n${linesText}\n\n*Grand Total: ${formatINR(bill.grandTotal)}*\nPaid: ${formatINR(bill.paidAmount)} | Balance Due: ${formatINR(bill.balanceDue)}${upiLine}\n\nThank you for your business!`;
+    }
+
+    function openWhatsAppReminderForParty(partyId) {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const party = biz.parties.find(p => p.id === partyId);
+      if (!party) return;
+      const msg = `Namaste ${party.name},\n\nThis is a friendly payment reminder from *${biz.name}*.\nPending Balance: *${formatINR(party.balance)}*${party.lastDueDate ? ` (since ${party.lastDueDate})` : ``}.${biz.upiId ? `\n\nPay conveniently via UPI: ${biz.upiId}` : ``}\n\nThank you!`;
+      showWhatsAppModal(`Send Payment Reminder`, msg, party.phone);
+    }
+
+    function showWhatsAppModal(title, messageText, rawPhone) {
+      const modalTitle = document.getElementById(`modal-title`);
+      const modalBody = document.getElementById(`modal-body`);
+      const backdrop = document.getElementById(`modal-backdrop`);
+      if (!modalTitle || !modalBody || !backdrop) return;
+
+      const cleanPhone = formatWaPhone(rawPhone);
+      const waDeepLink = `whatsapp://send?${cleanPhone ? `phone=${cleanPhone}&` : ``}text=${encodeURIComponent(messageText)}`;
+      const waDisplayRef = `wa.me/${cleanPhone || `91XXXXXXXXXX`}?text=...`;
+
+      modalTitle.textContent = title;
+      modalBody.innerHTML = `
+        <div class="field-group">
+          <label class="label-text" for="wa-phone-edit">Customer WhatsApp Number (with 91 country code)</label>
+          <input type="tel" id="wa-phone-edit" class="input input-compact mono" value="${escapeHtml(cleanPhone)}" placeholder="919876543210" oninput="refreshWaDeepLink()">
+        </div>
+        <div class="field-group">
+          <label class="label-text" for="wa-msg-edit">WhatsApp Message Preview</label>
+          <textarea id="wa-msg-edit" class="textarea" style="min-height:165px;" oninput="refreshWaDeepLink()">${escapeHtml(messageText)}</textarea>
+        </div>
+        <div class="glass-tile" style="font-size:0.8rem;">
+          <div class="muted">Target wa.me format:</div>
+          <div class="mono" id="wa-ref-preview" style="word-break:break-all;margin-top:2px;">${escapeHtml(waDisplayRef)}</div>
+        </div>
+        <div class="row-between">
+          <button type="button" class="btn btn-secondary" onclick="copyWhatsAppMessage()">Copy Message</button>
+          <a id="wa-launch-btn" href="${waDeepLink}" class="btn btn-whatsapp">Open in WhatsApp</a>
+        </div>
+      `;
+      backdrop.classList.add(`open`);
+    }
+
+    function refreshWaDeepLink() {
+      const phone = formatWaPhone(document.getElementById(`wa-phone-edit`)?.value || ``);
+      const msg = document.getElementById(`wa-msg-edit`)?.value || ``;
+      const btn = document.getElementById(`wa-launch-btn`);
+      const ref = document.getElementById(`wa-ref-preview`);
+      if (btn) btn.setAttribute(`href`, `whatsapp://send?${phone ? `phone=${phone}&` : ``}text=${encodeURIComponent(msg)}`);
+      if (ref) ref.textContent = `wa.me/${phone || `91XXXXXXXXXX`}?text=${encodeURIComponent(msg).slice(0, 48)}…`;
+    }
+
+    function copyWhatsAppMessage() {
+      const msg = document.getElementById(`wa-msg-edit`)?.value || ``;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(() => showToast(`WhatsApp message copied to clipboard.`));
+      } else {
+        showToast(`Select and copy the message text above.`);
+      }
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById(`modal-backdrop`);
+      if (backdrop) backdrop.classList.remove(`open`);
+    }
+
+    function closeModalOnBackdrop(ev) {
+      if (ev.target && ev.target.id === `modal-backdrop`) closeModal();
+    }
+
+    // =========================================================================
+    // 11. DIGITAL BAHI KHATA & OVERDUE QUEUE
+    // =========================================================================
+    function toggleAddPartyForm() {
+      const el = document.getElementById(`add-party-form`);
+      if (el) el.classList.toggle(`hidden`);
+    }
+
+    function saveNewParty() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const name = (document.getElementById(`party-name-in`)?.value || ``).trim();
+      const phone = (document.getElementById(`party-phone-in`)?.value || ``).trim();
+      const role = document.getElementById(`party-role-in`)?.value || `customer`;
+      const opening = Number(document.getElementById(`party-opening-in`)?.value) || 0;
+      if (!name) {
+        showToast(`Please enter a party name.`);
+        return;
+      }
+      const signedBal = role === `supplier` ? -Math.abs(opening) : opening;
+      biz.parties.push({
+        id: uid(`pty`),
+        name,
+        phone,
+        role,
+        gstin: ``,
+        stateCode: biz.stateCode,
+        openingBalance: signedBal,
+        balance: signedBal,
+        lastDueDate: signedBal > 0 ? todayIso() : ``,
+        updatedAt: Date.now(),
+        deleted: false
+      });
+      biz.updatedAt = Date.now();
+      persistState();
+      document.getElementById(`party-name-in`).value = ``;
+      document.getElementById(`party-phone-in`).value = ``;
+      document.getElementById(`party-opening-in`).value = `0`;
+      toggleAddPartyForm();
+      renderAllWorkspaceViews();
+      showToast(`Added ${name} to Bahi Khata.`);
+    }
+
+    function recordKhataEntry() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const partyId = document.getElementById(`khata-entry-party`)?.value;
+      const type = document.getElementById(`khata-entry-type`)?.value || `got`;
+      const amount = Math.max(0, Number(document.getElementById(`khata-entry-amount`)?.value) || 0);
+      const note = (document.getElementById(`khata-entry-note`)?.value || ``).trim();
+
+      const party = biz.parties.find(p => p.id === partyId);
+      if (!party || amount <= 0) {
+        showToast(`Select a party and enter a positive amount.`);
+        return;
+      }
+
+      // "got" reduces customer receivable (or makes supplier balance less negative? No, got means cash received from party -> balance decreases)
+      // "gave" increases receivable / pays supplier -> balance increases
+      const delta = type === `got` ? -amount : amount;
+      party.balance = Number((Number(party.balance || 0) + delta).toFixed(2));
+      if (delta > 0 && party.balance > 0) party.lastDueDate = todayIso();
+      party.updatedAt = Date.now();
+
+      biz.khataTxns.unshift({
+        id: uid(`ktx`),
+        date: todayIso(),
+        partyId: party.id,
+        partyName: party.name,
+        type,
+        amount,
+        note: note || (type === `got` ? `Payment Received` : `Udhaar / Payment Given`),
+        updatedAt: Date.now()
+      });
+
+      biz.updatedAt = Date.now();
+      persistState();
+      document.getElementById(`khata-entry-amount`).value = ``;
+      document.getElementById(`khata-entry-note`).value = ``;
+      renderAllWorkspaceViews();
+      showToast(`Recorded ${formatINR(amount)} in Bahi Khata.`);
+    }
+
+    function renderKhataView() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const activeParties = biz.parties.filter(p => !p.deleted);
+      const receivable = activeParties.filter(p => p.balance > 0).reduce((s, p) => s + p.balance, 0);
+      const payable = activeParties.filter(p => p.balance < 0).reduce((s, p) => s + Math.abs(p.balance), 0);
+      const overdueParties = activeParties.filter(p => p.role === `customer` && p.balance > 0).sort((a, b) => b.balance - a.balance);
+
+      const kpiWrap = document.getElementById(`khata-kpis`);
+      if (kpiWrap) {
+        kpiWrap.innerHTML = `
+          <div class="glass-tile"><span class="label-text">Total Receivable (You Will Get)</span><div class="kpi-value" style="color:var(--positive);">${formatINR(receivable)}</div></div>
+          <div class="glass-tile"><span class="label-text">Total Payable (You Will Give)</span><div class="kpi-value" style="color:var(--error);">${formatINR(payable)}</div></div>
+          <div class="glass-tile"><span class="label-text">Overdue Customers</span><div class="kpi-value">${overdueParties.length}</div></div>
+          <div class="glass-tile"><span class="label-text">Total Ledger Parties</span><div class="kpi-value">${activeParties.length}</div></div>
+        `;
+      }
+
+      const sel = document.getElementById(`khata-entry-party`);
+      if (sel) {
+        sel.innerHTML = activeParties.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${formatINR(p.balance)})</option>`).join(``) || `<option value="">Add a party first</option>`;
+      }
+
+      const tbody = document.getElementById(`khata-parties-tbody`);
+      if (tbody) {
+        tbody.innerHTML = activeParties.map(p => `
+          <tr>
+            <td><strong>${escapeHtml(p.name)}</strong><div class="muted" style="font-size:0.75rem;">${escapeHtml(p.role)}</div></td>
+            <td class="hide-sm mono">${escapeHtml(p.phone || `-`)}</td>
+            <td class="num" style="color:${p.balance >= 0 ? `var(--positive)` : `var(--error)`};font-weight:600;">${formatINR(p.balance)}</td>
+            <td style="text-align:right;">
+              ${p.balance > 0 ? `<button type="button" class="btn btn-whatsapp btn-sm" onclick="openWhatsAppReminderForParty('${p.id}')">Remind</button>` : `<span class="chip chip-neutral">Settled</span>`}
+            </td>
+          </tr>
+        `).join(``) || `<tr><td colspan="4" class="muted" style="text-align:center;">No parties yet.</td></tr>`;
+      }
+
+      const overdueChip = document.getElementById(`overdue-count-chip`);
+      if (overdueChip) overdueChip.textContent = `${overdueParties.length} Pending`;
+
+      const queueEl = document.getElementById(`overdue-queue-list`);
+      if (queueEl) {
+        queueEl.innerHTML = overdueParties.map(p => `
+          <div class="glass-tile row-between">
+            <div>
+              <strong>${escapeHtml(p.name)}</strong>
+              <div class="muted mono" style="font-size:0.78rem;">Due: ${formatINR(p.balance)}${p.lastDueDate ? ` · Since ${escapeHtml(p.lastDueDate)}` : ``}</div>
+            </div>
+            <button type="button" class="btn btn-whatsapp btn-sm" onclick="openWhatsAppReminderForParty('${p.id}')">Share with WhatsApp</button>
+          </div>
+        `).join(``) || `<div class="glass-tile muted" style="text-align:center;">All customer udhaar balances are cleared!</div>`;
+      }
+
+      const txBody = document.getElementById(`khata-txns-tbody`);
+      if (txBody) {
+        txBody.innerHTML = (biz.khataTxns || []).slice(0, 15).map(t => `
+          <tr>
+            <td class="mono">${escapeHtml(t.date)}</td>
+            <td>${escapeHtml(t.partyName)}<div class="muted" style="font-size:0.74rem;">${escapeHtml(t.note)}</div></td>
+            <td><span class="chip ${t.type === `got` ? `chip-positive` : `chip-warning`}">${t.type === `got` ? `Got` : `Gave`}</span></td>
+            <td class="num">${formatINR(t.amount)}</td>
+          </tr>
+        `).join(``) || `<tr><td colspan="4" class="muted" style="text-align:center;">No transactions recorded yet.</td></tr>`;
+      }
+    }
+
+    // =========================================================================
+    // 12. INVENTORY & CODE-128 BARCODES
+    // =========================================================================
+    function toggleAddItemForm() {
+      const el = document.getElementById(`add-item-form`);
+      if (el) el.classList.toggle(`hidden`);
+    }
+
+    function saveNewItem() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const name = (document.getElementById(`item-name-in`)?.value || ``).trim();
+      const hsn = (document.getElementById(`item-hsn-in`)?.value || ``).trim();
+      const rawBc = (document.getElementById(`item-barcode-in`)?.value || ``).trim();
+      const gstRate = Number(document.getElementById(`item-gst-in`)?.value) || 0;
+      const salePrice = Number(document.getElementById(`item-sale-in`)?.value) || 0;
+      const costPrice = Number(document.getElementById(`item-cost-in`)?.value) || 0;
+      const stock = Number(document.getElementById(`item-stock-in`)?.value) || 0;
+      const minStock = Number(document.getElementById(`item-min-in`)?.value) || 5;
+
+      if (!name) {
+        showToast(`Please enter a product name.`);
+        return;
+      }
+
+      const barcode = rawBc || `LKH${String(1001 + biz.items.length)}`;
+      biz.items.push({
+        id: uid(`itm`),
+        name,
+        hsn,
+        barcode,
+        gstRate,
+        salePrice,
+        costPrice,
+        stock,
+        minStock,
+        updatedAt: Date.now(),
+        deleted: false
+      });
+      biz.updatedAt = Date.now();
+      persistState();
+      document.getElementById(`item-name-in`).value = ``;
+      document.getElementById(`item-hsn-in`).value = ``;
+      document.getElementById(`item-barcode-in`).value = ``;
+      document.getElementById(`item-sale-in`).value = ``;
+      document.getElementById(`item-cost-in`).value = ``;
+      toggleAddItemForm();
+      renderAllWorkspaceViews();
+      showToast(`Added "${name}" (${barcode}) to inventory.`);
+    }
+
+    function renderInventoryTable() {
+      const biz = getActiveBusiness();
+      const tbody = document.getElementById(`inventory-tbody`);
+      if (!biz || !tbody) return;
+      const q = (document.getElementById(`inv-search`)?.value || ``).trim().toLowerCase();
+
+      const items = biz.items.filter(i => !i.deleted && (!q || i.name.toLowerCase().includes(q) || (i.barcode || ``).toLowerCase().includes(q)));
+      if (!items.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center;padding:1.5rem;">No products in inventory yet. Click "+ Add Product" above.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items.map(i => {
+        const isLow = Number(i.stock) <= Number(i.minStock || 5);
+        return `
+          <tr>
+            <td><strong>${escapeHtml(i.name)}</strong></td>
+            <td class="hide-sm mono">${escapeHtml(i.hsn || `-`)}</td>
+            <td class="hide-sm mono">${escapeHtml(i.barcode)}</td>
+            <td class="num">${formatINR(i.salePrice)}</td>
+            <td class="num">${i.gstRate}%</td>
+            <td class="num"><span class="chip ${isLow ? `chip-error` : `chip-positive`}">${i.stock}${isLow ? ` Low` : ``}</span></td>
+            <td style="text-align:right;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openBarcodeStickerModal('${i.id}')">Code-128 Label</button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function openBarcodeStickerModal(itemId) {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const item = biz.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const modalTitle = document.getElementById(`modal-title`);
+      const modalBody = document.getElementById(`modal-body`);
+      const backdrop = document.getElementById(`modal-backdrop`);
+      if (!modalTitle || !modalBody || !backdrop) return;
+
+      modalTitle.textContent = `Code-128 Barcode Sticker`;
+      modalBody.innerHTML = `
+        <div class="glass-tile" style="text-align:center;background:var(--paper-bg);color:var(--paper-ink);">
+          <div style="font-weight:700;font-size:0.9rem;">${escapeHtml(biz.name)}</div>
+          <div style="font-size:0.85rem;margin-bottom:6px;">${escapeHtml(item.name)} — <strong>${formatINR(item.salePrice)}</strong></div>
+          ${renderCode128Svg(item.barcode, 46)}
+        </div>
+        <div class="row-between">
+          <span class="muted" style="font-size:0.8rem;">Scan "${escapeHtml(item.barcode)}" in Counter Billing to add instantly.</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="closeModal()">Done</button>
+        </div>
+      `;
+      backdrop.classList.add(`open`);
+    }
+
+    // =========================================================================
+    // 13. PURCHASES & EXPENSES
+    // =========================================================================
+    function recordPurchase() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const supplier = (document.getElementById(`pur-supplier`)?.value || `Cash Supplier`).trim();
+      const itemId = document.getElementById(`pur-item`)?.value;
+      const qty = Math.max(1, Number(document.getElementById(`pur-qty`)?.value) || 1);
+      const amount = Math.max(0, Number(document.getElementById(`pur-total`)?.value) || 0);
+
+      const inv = biz.items.find(i => i.id === itemId);
+      const itemName = inv ? inv.name : `General Stock`;
+      if (inv) {
+        inv.stock = Number(inv.stock || 0) + qty;
+        inv.updatedAt = Date.now();
+      }
+
+      biz.purchases.unshift({
+        id: uid(`pur`),
+        date: todayIso(),
+        supplier,
+        itemId: itemId || ``,
+        itemName,
+        qty,
+        amount,
+        updatedAt: Date.now()
+      });
+      biz.updatedAt = Date.now();
+      persistState();
+      document.getElementById(`pur-supplier`).value = ``;
+      document.getElementById(`pur-total`).value = ``;
+      renderAllWorkspaceViews();
+      showToast(`Purchase recorded & stock updated.`);
+    }
+
+    function recordExpense() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const category = document.getElementById(`exp-cat`)?.value || `Misc`;
+      const amount = Math.max(0, Number(document.getElementById(`exp-amount`)?.value) || 0);
+      const note = (document.getElementById(`exp-note`)?.value || ``).trim();
+      if (amount <= 0) {
+        showToast(`Please enter a valid expense amount.`);
+        return;
+      }
+
+      biz.expenses.unshift({
+        id: uid(`exp`),
+        date: todayIso(),
+        category,
+        amount,
+        note: note || category,
+        updatedAt: Date.now()
+      });
+      biz.updatedAt = Date.now();
+      persistState();
+      document.getElementById(`exp-amount`).value = ``;
+      document.getElementById(`exp-note`).value = ``;
+      renderAllWorkspaceViews();
+      showToast(`Expense recorded.`);
+    }
+
+    function renderPurchasesAndExpenses() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const purSel = document.getElementById(`pur-item`);
+      if (purSel) {
+        purSel.innerHTML = `<option value="">General Stock (No SKU)</option>` +
+          biz.items.filter(i => !i.deleted).map(i => `<option value="${i.id}">${escapeHtml(i.name)} (Stock: ${i.stock})</option>`).join(``);
+      }
+
+      const purTbody = document.getElementById(`purchases-tbody`);
+      if (purTbody) {
+        purTbody.innerHTML = (biz.purchases || []).slice(0, 15).map(p => `
+          <tr>
+            <td class="mono">${escapeHtml(p.date)}</td>
+            <td>${escapeHtml(p.supplier)}</td>
+            <td>${escapeHtml(p.itemName)} × ${p.qty}</td>
+            <td class="num">${formatINR(p.amount)}</td>
+          </tr>
+        `).join(``) || `<tr><td colspan="4" class="muted" style="text-align:center;">No purchases yet.</td></tr>`;
+      }
+
+      const expTbody = document.getElementById(`expenses-tbody`);
+      if (expTbody) {
+        expTbody.innerHTML = (biz.expenses || []).slice(0, 15).map(e => `
+          <tr>
+            <td class="mono">${escapeHtml(e.date)}</td>
+            <td>${escapeHtml(e.category)}</td>
+            <td>${escapeHtml(e.note)}</td>
+            <td class="num">${formatINR(e.amount)}</td>
+          </tr>
+        `).join(``) || `<tr><td colspan="4" class="muted" style="text-align:center;">No expenses yet.</td></tr>`;
+      }
+    }
+
+    // =========================================================================
+    // 14. PROFIT & LOSS, BALANCE SHEET & GSTR-1 CSV EXPORT
+    // =========================================================================
+    function renderReportsView() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+
+      const salesBills = biz.bills.filter(b => !b.deleted && (b.docType === `Tax Invoice` || b.docType === `Bill of Supply` || b.docType === `Debit Note`));
+      const creditNotes = biz.bills.filter(b => !b.deleted && b.docType === `Credit Note`);
+      const grossSales = salesBills.reduce((s, b) => s + Number(b.subtotal || 0), 0) - creditNotes.reduce((s, b) => s + Number(b.subtotal || 0), 0);
+      const outputTax = salesBills.reduce((s, b) => s + Number(b.cgst || 0) + Number(b.sgst || 0) + Number(b.igst || 0), 0) - creditNotes.reduce((s, b) => s + Number(b.cgst || 0) + Number(b.sgst || 0) + Number(b.igst || 0), 0);
+      const totalPurchases = (biz.purchases || []).reduce((s, p) => s + Number(p.amount || 0), 0);
+      const totalExpenses = (biz.expenses || []).reduce((s, e) => s + Number(e.amount || 0), 0);
+      const closingStockVal = biz.items.filter(i => !i.deleted).reduce((s, i) => s + (Math.max(0, Number(i.stock || 0)) * Number(i.costPrice || i.salePrice || 0)), 0);
+      const netProfit = grossSales - totalPurchases - totalExpenses;
+
+      const plBody = document.getElementById(`pl-tbody`);
+      if (plBody) {
+        plBody.innerHTML = `
+          <tr><td>Net Sales Revenue (Excl. GST)</td><td class="num">${formatINR(grossSales)}</td></tr>
+          <tr><td>Less: Stock Purchases</td><td class="num">-${formatINR(totalPurchases)}</td></tr>
+          <tr><td>Less: Operating Expenses</td><td class="num">-${formatINR(totalExpenses)}</td></tr>
+          <tr><td>Closing Inventory Value (at Cost)</td><td class="num">${formatINR(closingStockVal)}</td></tr>
+          <tr style="font-weight:700;background:var(--surface-container);">
+            <td>Net Operating Profit / (Loss)</td>
+            <td class="num" style="color:${netProfit >= 0 ? `var(--positive)` : `var(--error)`};">${formatINR(netProfit)}</td>
+          </tr>
+        `;
+      }
+
+      const cashCollected = biz.bills.filter(b => !b.deleted && b.docType !== `Quotation`).reduce((s, b) => s + Number(b.paidAmount || 0), 0);
+      const receivables = biz.parties.filter(p => !p.deleted && p.balance > 0).reduce((s, p) => s + p.balance, 0);
+      const payables = biz.parties.filter(p => !p.deleted && p.balance < 0).reduce((s, p) => s + Math.abs(p.balance), 0);
+      const totalAssets = cashCollected + receivables + closingStockVal;
+      const netEquity = totalAssets - payables - outputTax;
+
+      const bsBody = document.getElementById(`bs-tbody`);
+      if (bsBody) {
+        bsBody.innerHTML = `
+          <tr><td>Cash / Bank Collections</td><td class="num">${formatINR(cashCollected)}</td></tr>
+          <tr><td>Accounts Receivable (Bahi Khata)</td><td class="num">${formatINR(receivables)}</td></tr>
+          <tr><td>Closing Stock Asset</td><td class="num">${formatINR(closingStockVal)}</td></tr>
+          <tr style="font-weight:700;"><td>Total Assets</td><td class="num">${formatINR(totalAssets)}</td></tr>
+          <tr><td>Less: Supplier Payables</td><td class="num">${formatINR(payables)}</td></tr>
+          <tr><td>Less: Output GST Liability</td><td class="num">${formatINR(outputTax)}</td></tr>
+          <tr style="font-weight:700;background:var(--surface-container);"><td>Owner Equity / Capital</td><td class="num">${formatINR(netEquity)}</td></tr>
+        `;
+      }
+    }
+
+    function exportGstr1Csv() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const invoices = biz.bills.filter(b => !b.deleted && (b.docType === `Tax Invoice` || b.docType === `Credit Note` || b.docType === `Debit Note`));
+      const header = [`Invoice Number`, `Date`, `Document Type`, `Customer Name`, `Customer GSTIN`, `Place of Supply`, `Taxable Value`, `CGST`, `SGST`, `IGST`, `Invoice Total`];
+      const rows = invoices.map(b => [
+        b.number,
+        b.date,
+        b.docType,
+        `"${String(b.partyName || ``).replace(/"/g, `""`)}"`,
+        b.partyGstin || `Unregistered`,
+        `${b.partyState}-${INDIAN_STATES.find(s => s.code === b.partyState)?.name || ``}`,
+        Number(b.subtotal || 0).toFixed(2),
+        Number(b.cgst || 0).toFixed(2),
+        Number(b.sgst || 0).toFixed(2),
+        Number(b.igst || 0).toFixed(2),
+        Number(b.grandTotal || 0).toFixed(2)
+      ].join(`,`));
+
+      const csv = [header.join(`,`), ...rows].join(`\n`);
+      const filename = `GSTR1_${biz.name.replace(/[^a-zA-Z0-9]/g, `_`)}_${todayIso()}.csv`;
+      downloadFilePortable(csv, `text/csv`, filename);
+      showToast(`Exported ${invoices.length} GST documents to ${filename}.`);
+    }
+
+    function downloadFilePortable(content, contentType, filename) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType,
+          encoding: `UTF-8`,
+          filename
+        });
+      } else {
+        const blob = new Blob([content], { type: contentType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    // =========================================================================
+    // 15. AES-256-GCM .LEKHA BACKUP, LINKED FOLDER SYNC, SMART MERGE & DELTA QR
+    // =========================================================================
+    async function deriveAesKey(password, saltBytes) {
+      const enc = new TextEncoder();
+      const keyMat = await crypto.subtle.importKey(`raw`, enc.encode(password), `PBKDF2`, false, [`deriveKey`]);
+      return crypto.subtle.deriveKey(
+        { name: `PBKDF2`, salt: saltBytes, iterations: 120000, hash: `SHA-256` },
+        keyMat,
+        { name: `AES-GCM`, length: 256 },
+        false,
+        [`encrypt`, `decrypt`]
+      );
+    }
+
+    function bytesToB64(bytes) {
+      let bin = ``;
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function encryptLekhaPayload(obj, password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveAesKey(password, salt);
+      const encoded = new TextEncoder().encode(JSON.stringify(obj));
+      const cipherBuf = await crypto.subtle.encrypt({ name: `AES-GCM`, iv }, key, encoded);
+      return JSON.stringify({
+        format: `lekha-aes256gcm-v1`,
+        createdAt: new Date().toISOString(),
+        salt: bytesToB64(salt),
+        iv: bytesToB64(iv),
+        cipher: bytesToB64(new Uint8Array(cipherBuf))
+      }, null, 2);
+    }
+
+    async function decryptLekhaPayload(rawJsonText, password) {
+      const env = JSON.parse(rawJsonText);
+      if (env.format === `lekha-aes256gcm-v1`) {
+        const salt = b64ToBytes(env.salt);
+        const iv = b64ToBytes(env.iv);
+        const cipher = b64ToBytes(env.cipher);
+        const key = await deriveAesKey(password, salt);
+        const plainBuf = await crypto.subtle.decrypt({ name: `AES-GCM`, iv }, key, cipher);
+        return JSON.parse(new TextDecoder().decode(plainBuf));
+      }
+      return env;
+    }
+
+    async function exportEncryptedLekha() {
+      const pass = document.getElementById(`enc-passphrase`)?.value || ``;
+      const box = document.getElementById(`crypto-status-box`);
+      if (!pass) {
+        if (box) { box.textContent = `Enter an encryption password above first.`; box.className = `chip chip-error`; }
+        return;
+      }
+      try {
+        const envelope = await encryptLekhaPayload(appState, pass);
+        const filename = `lekha_backup_${todayIso()}.lekha`;
+        downloadFilePortable(envelope, `text/plain`, filename);
+        if (box) { box.textContent = `AES-256-GCM encrypted backup saved (${filename}).`; box.className = `chip chip-positive`; }
+        showToast(`Encrypted .lekha backup downloaded.`);
+      } catch (err) {
+        if (box) { box.textContent = `Encryption failed: ${err.message}`; box.className = `chip chip-error`; }
+      }
+    }
+
+    function handleQuickRestoreFile(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function () {
+        const txt = String(reader.result || ``);
+        try {
+          const parsed = JSON.parse(txt);
+          if (parsed.format === `lekha-aes256gcm-v1`) {
+            openPasswordRestoreModal(txt, `replace`);
+          } else if (Array.isArray(parsed.businesses)) {
+            appState = { ...appState, ...parsed };
+            persistState();
+            enterMainWorkspace();
+            showToast(`Workspace restored.`);
+          }
+        } catch (err) {
+          showToast(`Invalid .lekha backup file.`);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function handleEncryptedRestore(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const mode = document.getElementById(`restore-mode-select`)?.value || `merge`;
+      const pass = document.getElementById(`enc-passphrase`)?.value || ``;
+      const box = document.getElementById(`crypto-status-box`);
+
+      const reader = new FileReader();
+      reader.onload = async function () {
+        const txt = String(reader.result || ``);
+        try {
+          const parsed = JSON.parse(txt);
+          if (parsed.format === `lekha-aes256gcm-v1` && !pass) {
+            openPasswordRestoreModal(txt, mode);
+            return;
+          }
+          const data = await decryptLekhaPayload(txt, pass);
+          const stats = applyIncomingWorkspaceData(data, mode);
+          if (box) {
+            box.textContent = mode === `merge`
+              ? `Smart Merge complete: ${stats.added} added, ${stats.updated} updated.`
+              : `Full workspace restored from encrypted backup.`;
+            box.className = `chip chip-positive`;
+          }
+          showToast(`Backup restored successfully.`);
+        } catch (err) {
+          if (box) { box.textContent = `Decryption failed — check password or file integrity.`; box.className = `chip chip-error`; }
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openPasswordRestoreModal(encryptedText, mode) {
+      const modalTitle = document.getElementById(`modal-title`);
+      const modalBody = document.getElementById(`modal-body`);
+      const backdrop = document.getElementById(`modal-backdrop`);
+      if (!modalTitle || !modalBody || !backdrop) return;
+
+      window.__pendingEncryptedRestore = { encryptedText, mode };
+      modalTitle.textContent = `Decrypt .lekha Backup`;
+      modalBody.innerHTML = `
+        <div class="field-group">
+          <label class="label-text" for="modal-decrypt-pass">Enter Backup Password</label>
+          <input type="password" id="modal-decrypt-pass" class="input" placeholder="Password used when creating .lekha file">
+        </div>
+        <div id="modal-decrypt-err" class="chip chip-error hidden"></div>
+        <button type="button" class="btn btn-primary" onclick="confirmModalDecryptRestore()">Decrypt &amp; Import</button>
+      `;
+      backdrop.classList.add(`open`);
+    }
+
+    async function confirmModalDecryptRestore() {
+      const pass = document.getElementById(`modal-decrypt-pass`)?.value || ``;
+      const errEl = document.getElementById(`modal-decrypt-err`);
+      const pending = window.__pendingEncryptedRestore;
+      if (!pending) return;
+      try {
+        const data = await decryptLekhaPayload(pending.encryptedText, pass);
+        applyIncomingWorkspaceData(data, pending.mode);
+        delete window.__pendingEncryptedRestore;
+        closeModal();
+        enterMainWorkspace();
+        showToast(`Encrypted .lekha workspace restored.`);
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = `Incorrect password or corrupted .lekha file.`;
+          errEl.classList.remove(`hidden`);
+        }
+      }
+    }
+
+    // Timestamp-based Smart Merge
+    function mergeRecordArrayByTimestamp(localArr, incomingArr, stats) {
+      const map = new Map();
+      for (const r of (localArr || [])) map.set(r.id, r);
+      for (const inc of (incomingArr || [])) {
+        const cur = map.get(inc.id);
+        if (!cur) {
+          map.set(inc.id, inc);
+          stats.added++;
+        } else if ((inc.updatedAt || 0) > (cur.updatedAt || 0)) {
+          map.set(inc.id, inc);
+          stats.updated++;
+        }
+      }
+      return Array.from(map.values());
+    }
+
+    function applyIncomingWorkspaceData(incoming, mode) {
+      const stats = { added: 0, updated: 0 };
+      if (!incoming || !Array.isArray(incoming.businesses)) return stats;
+
+      if (mode === `replace`) {
+        appState = { ...appState, ...incoming };
+        persistState();
+        enterMainWorkspace();
+        return stats;
+      }
+
+      // Smart Merge across businesses and nested collections
+      for (const incBiz of incoming.businesses) {
+        const curBiz = appState.businesses.find(b => b.id === incBiz.id);
+        if (!curBiz) {
+          appState.businesses.push(incBiz);
+          stats.added++;
+        } else {
+          if ((incBiz.updatedAt || 0) > (curBiz.updatedAt || 0)) {
+            curBiz.name = incBiz.name;
+            curBiz.gstin = incBiz.gstin;
+            curBiz.stateCode = incBiz.stateCode;
+            curBiz.upiId = incBiz.upiId;
+            curBiz.phone = incBiz.phone;
+            curBiz.address = incBiz.address;
+            curBiz.deleted = incBiz.deleted;
+            curBiz.updatedAt = incBiz.updatedAt;
+            stats.updated++;
+          }
+          curBiz.items = mergeRecordArrayByTimestamp(curBiz.items, incBiz.items, stats);
+          curBiz.parties = mergeRecordArrayByTimestamp(curBiz.parties, incBiz.parties, stats);
+          curBiz.khataTxns = mergeRecordArrayByTimestamp(curBiz.khataTxns, incBiz.khataTxns, stats);
+          curBiz.bills = mergeRecordArrayByTimestamp(curBiz.bills, incBiz.bills, stats);
+          curBiz.purchases = mergeRecordArrayByTimestamp(curBiz.purchases, incBiz.purchases, stats);
+          curBiz.expenses = mergeRecordArrayByTimestamp(curBiz.expenses, incBiz.expenses, stats);
+          curBiz.nextBillSeq = Math.max(curBiz.nextBillSeq || 1, incBiz.nextBillSeq || 1);
+        }
+      }
+      persistState();
+      renderAllWorkspaceViews();
+      renderProfileSwitcher();
+      return stats;
+    }
+
+    // 1-Click Linked Folder Sync (File System Access API + Portable Sync Fallback)
+    async function linkSyncFolder() {
+      const statusEl = document.getElementById(`folder-sync-status`);
+      if (typeof window.showDirectoryPicker === `function`) {
+        try {
+          linkedDirHandle = await window.showDirectoryPicker({ mode: `readwrite` });
+          if (statusEl) {
+            statusEl.innerHTML = `<span class="chip chip-positive">Linked</span> Folder <strong>${escapeHtml(linkedDirHandle.name)}</strong> ready for 1-click Google Drive / local sync.`;
+          }
+          showToast(`Linked sync folder "${linkedDirHandle.name}".`);
+          return;
+        } catch (err) {
+          if (statusEl) {
+            statusEl.innerHTML = `Direct folder picker unavailable in this viewer sandbox (${escapeHtml(err.name)}). Click <strong>1-Click Sync Now</strong> to export/merge your portable <code>lekha-sync.lekha</code> file inside your Google Drive folder.`;
+          }
+          return;
+        }
+      }
+      if (statusEl) {
+        statusEl.innerHTML = `Browser folder access is sandboxed here. Use <strong>1-Click Sync Now</strong> to download a portable <code>lekha-sync.lekha</code> snapshot into your Google Drive sync folder.`;
+      }
+    }
+
+    async function runOneClickFolderSync() {
+      const statusEl = document.getElementById(`folder-sync-status`);
+      if (linkedDirHandle) {
+        try {
+          let stats = { added: 0, updated: 0 };
+          try {
+            const existingHandle = await linkedDirHandle.getFileHandle(`lekha-sync.lekha`, { create: false });
+            const file = await existingHandle.getFile();
+            const txt = await file.text();
+            const parsed = JSON.parse(txt);
+            if (Array.isArray(parsed.businesses)) {
+              stats = applyIncomingWorkspaceData(parsed, `merge`);
+            }
+          } catch (readErr) {
+            // No prior file yet; create below
+          }
+          const writeHandle = await linkedDirHandle.getFileHandle(`lekha-sync.lekha`, { create: true });
+          const writable = await writeHandle.createWritable();
+          await writable.write(JSON.stringify(appState, null, 2));
+          await writable.close();
+          if (statusEl) {
+            statusEl.innerHTML = `<span class="chip chip-positive">Synced</span> Merged (${stats.added} added, ${stats.updated} updated) &amp; saved <code>lekha-sync.lekha</code> to <strong>${escapeHtml(linkedDirHandle.name)}</strong> at ${new Date().toLocaleTimeString()}.`;
+          }
+          showToast(`1-Click Folder Sync complete.`);
+          return;
+        } catch (err) {
+          showToast(`Folder sync fallback: downloading portable snapshot.`);
+        }
+      }
+      const syncJson = JSON.stringify(appState, null, 2);
+      downloadFilePortable(syncJson, `text/plain`, `lekha-sync.lekha`);
+      if (statusEl) {
+        statusEl.innerHTML = `<span class="chip chip-positive">Snapshot Ready</span> Downloaded <code>lekha-sync.lekha</code> (${new Date().toLocaleTimeString()}). Place in your Google Drive sync folder or drop it into Restore to Smart Merge.`;
+      }
+    }
+
+    // Fast Delta Sync QR / Code Transfer (PC <-> Phone)
+    function generateDeltaSyncCode() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const since = appState.lastDeltaSyncAt || 0;
+      const filterSince = arr => (arr || []).filter(r => (r.updatedAt || 0) >= since).slice(0, 12);
+
+      const deltaPacket = {
+        v: 1,
+        ts: Date.now(),
+        businesses: [{
+          id: biz.id,
+          name: biz.name,
+          gstin: biz.gstin,
+          stateCode: biz.stateCode,
+          upiId: biz.upiId,
+          phone: biz.phone,
+          address: biz.address,
+          updatedAt: biz.updatedAt,
+          items: filterSince(biz.items),
+          parties: filterSince(biz.parties),
+          bills: filterSince(biz.bills),
+          khataTxns: filterSince(biz.khataTxns),
+          purchases: filterSince(biz.purchases),
+          expenses: filterSince(biz.expenses)
+        }]
+      };
+
+      const encoded = `LEKHA1:` + bytesToB64(new TextEncoder().encode(JSON.stringify(deltaPacket)));
+      const preview = document.getElementById(`delta-sync-preview`);
+      const qrBox = document.getElementById(`delta-qr-box`);
+      const codeOut = document.getElementById(`delta-code-output`);
+      if (preview) preview.classList.remove(`hidden`);
+      if (codeOut) codeOut.value = encoded;
+      if (qrBox) {
+        qrBox.innerHTML = encoded.length <= 270
+          ? QR.toSvg(encoded, 180)
+          : `<div style="font-size:0.78rem;color:#374151;text-align:center;">Delta packet is ${encoded.length} chars (exceeds single QR capacity). Copy the <strong>LEKHA1:...</strong> sync code below to transfer between PC and phone.</div>`;
+      }
+      appState.lastDeltaSyncAt = Date.now();
+      persistState();
+      showToast(`Generated Fast Delta Sync code.`);
+    }
+
+    function copyDeltaSyncCode() {
+      const txt = document.getElementById(`delta-code-output`)?.value || ``;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast(`Delta Sync code copied.`));
+      }
+    }
+
+    function openReceiveDeltaModal() {
+      const modalTitle = document.getElementById(`modal-title`);
+      const modalBody = document.getElementById(`modal-body`);
+      const backdrop = document.getElementById(`modal-backdrop`);
+      if (!modalTitle || !modalBody || !backdrop) return;
+
+      modalTitle.textContent = `Receive & Smart-Merge Delta Sync Code`;
+      modalBody.innerHTML = `
+        <div class="field-group">
+          <label class="label-text" for="delta-paste-in">Paste LEKHA1:... Sync Code from PC or Phone</label>
+          <textarea id="delta-paste-in" class="textarea mono" placeholder="LEKHA1:eyJ2Ijox..." style="font-size:0.8rem;"></textarea>
+        </div>
+        <div id="delta-merge-err" class="chip chip-error hidden"></div>
+        <button type="button" class="btn btn-primary" onclick="applyPastedDeltaCode()">Merge Delta Records</button>
+      `;
+      backdrop.classList.add(`open`);
+    }
+
+    function applyPastedDeltaCode() {
+      const raw = (document.getElementById(`delta-paste-in`)?.value || ``).trim();
+      const errEl = document.getElementById(`delta-merge-err`);
+      try {
+        const b64 = raw.startsWith(`LEKHA1:`) ? raw.slice(7) : raw;
+        const jsonStr = new TextDecoder().decode(b64ToBytes(b64));
+        const packet = JSON.parse(jsonStr);
+        const stats = applyIncomingWorkspaceData(packet, `merge`);
+        closeModal();
+        showToast(`Delta Sync merged: ${stats.added} added, ${stats.updated} updated.`);
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = `Invalid Delta Sync code. Make sure you copied the full LEKHA1:... string.`;
+          errEl.classList.remove(`hidden`);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 16. PROFILE EDITING & DELETION SAFEGUARDS
+    // =========================================================================
+    function loadProfileIntoSettings() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ``; };
+      setVal(`edit-biz-name`, biz.name);
+      setVal(`edit-biz-gstin`, biz.gstin);
+      setVal(`edit-biz-state`, biz.stateCode);
+      setVal(`edit-biz-upi`, biz.upiId);
+      setVal(`edit-biz-phone`, biz.phone);
+      setVal(`edit-biz-address`, biz.address);
+
+      const delBtn = document.getElementById(`btn-delete-biz`);
+      if (delBtn) {
+        delBtn.dataset.armed = `false`;
+        delBtn.textContent = `Delete This Store`;
+      }
+      renderLogoPreview(`edit`, biz.logoSvg, runtimeLogos[biz.id]);
+    }
+
+    function saveProfileEdits() {
+      const biz = getActiveBusiness();
+      if (!biz) return;
+      const name = (document.getElementById(`edit-biz-name`)?.value || ``).trim();
+      if (!name) {
+        showToast(`Business name cannot be empty.`);
+        return;
+      }
+      biz.name = name;
+      biz.gstin = (document.getElementById(`edit-biz-gstin`)?.value || ``).trim().toUpperCase();
+      biz.stateCode = document.getElementById(`edit-biz-state`)?.value || biz.stateCode;
+      biz.upiId = (document.getElementById(`edit-biz-upi`)?.value || ``).trim();
+      biz.phone = (document.getElementById(`edit-biz-phone`)?.value || ``).trim();
+      biz.address = (document.getElementById(`edit-biz-address`)?.value || ``).trim();
+      biz.updatedAt = Date.now();
+      persistState();
+      renderProfileSwitcher();
+      recalculateBillTotals();
+      showToast(`Store details updated.`);
+    }
+
+    function handleDeleteBusinessClick(btn) {
+      const activeList = appState.businesses.filter(b => !b.deleted);
+      if (activeList.length <= 1) {
+        showToast(`Safeguard: Create another store profile before deleting your only active store.`);
+        return;
+      }
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Confirm Delete`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Delete This Store`;
+          }
+        }, 4000);
+        return;
+      }
+      const cur = getActiveBusiness();
+      if (cur) {
+        cur.deleted = true;
+        cur.updatedAt = Date.now();
+      }
+      const next = appState.businesses.find(b => !b.deleted);
+      appState.activeBusinessId = next ? next.id : null;
+      btn.dataset.armed = `false`;
+      btn.textContent = `Delete This Store`;
+      persistState();
+      enterMainWorkspace();
+      showToast(`Store profile deleted.`);
+    }
+
+    // Boot
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
