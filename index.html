@@ -1368,6 +1368,34 @@
           </div>
         </div>
 
+        <!-- Official WhatsApp Cloud API (Optional Dual-Mode) -->
+        <div class="glass-panel stack-md">
+          <div>
+            <h3>Official WhatsApp Cloud API (Optional)</h3>
+            <p class="muted" style="margin:0.2rem 0 0;font-size:0.85rem;">
+              Leave blank to keep using the free 1-click WhatsApp link. For larger businesses, add your own Meta developer credentials to auto-send bills &amp; reminders silently.
+            </p>
+          </div>
+          <div class="grid-3">
+            <div class="field-group">
+              <label class="label-text" for="wa-phone-id">Phone Number ID</label>
+              <input type="text" id="wa-phone-id" class="input input-compact mono" placeholder="e.g. 123456789012345">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="wa-template">Approved Template Name</label>
+              <input type="text" id="wa-template" class="input input-compact mono" placeholder="lekha_invoice_reminder">
+            </div>
+            <div class="field-group">
+              <label class="label-text" for="wa-token">Permanent Access Token</label>
+              <input type="password" id="wa-token" class="input input-compact mono" placeholder="EAAxxxxxxx...">
+            </div>
+          </div>
+          <div class="row-between">
+            <span class="muted" style="font-size:0.8rem;">Stored locally on your PC inside your Lekha workspace.</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveWhatsAppConfig()">Save WhatsApp API Settings</button>
+          </div>
+        </div>
+
         <!-- Business Profile & Appearance Settings -->
         <div class="glass-panel stack-md">
           <div class="row-between">
@@ -1539,6 +1567,9 @@
       lang: `en`,
       activeBusinessId: null,
       lastDeltaSyncAt: 0,
+      whatsappPhoneId: ``,
+      whatsappToken: ``,
+      whatsappTemplate: `lekha_invoice_reminder`,
       businesses: []
     };
 
@@ -1902,8 +1933,7 @@
     // =========================================================================
     function numberToIndianWords(num) {
       const ones = [``, `One`, `Two`, `Three`, `Four`, `Five`, `Six`, `Seven`, `Eight`, `Nine`, `Ten`,
-        `Eleven`, `Twelve`, `Thirteen`, `Fourteen`, `Fifteen`, `Sixteen`, `Thirteen`, `Eighteen`, `Nineteen`];
-      ones[17] = `Seventeen`;
+        `Eleven`, `Twelve`, `Thirteen`, `Fourteen`, `Fifteen`, `Sixteen`, `Seventeen`, `Eighteen`, `Nineteen`];
       const tens = [``, ``, `Twenty`, `Thirty`, `Forty`, `Fifty`, `Sixty`, `Seventy`, `Eighty`, `Ninety`];
 
       function twoDigits(n) {
@@ -2191,8 +2221,6 @@
         };
         reader.readAsText(file);
       } else {
-        // Keep raster preview in runtime session memory (never persisted to setAppState)
-        // and generate a crisp monogram SVG fallback for cross-session persistence.
         reader.onload = function () {
           const dataUrl = String(reader.result || ``);
           if (mode === `setup`) {
@@ -2531,7 +2559,6 @@
         showToast(`No inventory item matched "${inp.value}".`);
         return;
       }
-      // If first line is empty, replace it; otherwise increment qty or push
       const existingLine = currentBillDraft.items.find(l => l.itemId === match.id);
       if (existingLine) {
         existingLine.qty = (Number(existingLine.qty) || 0) + 1;
@@ -2916,7 +2943,6 @@
         biz.bills.unshift(billObj);
         biz.nextBillSeq = (biz.nextBillSeq || 1) + 1;
 
-        // Auto stock deduction for Tax Invoice, Bill of Supply, Delivery Challan
         if (billObj.docType === `Tax Invoice` || billObj.docType === `Bill of Supply` || billObj.docType === `Delivery Challan`) {
           for (const line of billObj.items) {
             if (line.itemId) {
@@ -2929,7 +2955,6 @@
           }
         }
 
-        // Auto Bahi Khata update if balanceDue > 0 and not Quotation
         if (balanceDue > 0 && billObj.docType !== `Quotation`) {
           let party = billObj.partyId ? biz.parties.find(p => p.id === billObj.partyId) : null;
           if (!party && billObj.partyName && billObj.partyName !== `Cash Customer`) {
@@ -3044,7 +3069,6 @@
       };
       biz.bills.unshift(inv);
 
-      // Deduct inventory on converted Tax Invoice
       for (const line of inv.items) {
         if (line.itemId) {
           const item = biz.items.find(i => i.id === line.itemId);
@@ -3065,7 +3089,7 @@
     }
 
     // =========================================================================
-    // 10. WHATSAPP SHARING (BILL SUMMARY & BAHI KHATA REMINDERS)
+    // 10. WHATSAPP SHARING (DUAL MODE: FREE LINK + OPTIONAL OFFICIAL API)
     // =========================================================================
     function formatWaPhone(phone) {
       const digits = String(phone || ``).replace(/\D/g, ``);
@@ -3083,7 +3107,11 @@
         grandTotal: summary.grandTotal,
         balanceDue: Math.max(0, summary.grandTotal - draft.paidAmount)
       };
-      showWhatsAppModal(`Share Bill via WhatsApp`, buildBillWhatsAppMessage(biz, pseudoBill), draft.partyPhone);
+      showWhatsAppModal(`Share Bill via WhatsApp`, buildBillWhatsAppMessage(biz, pseudoBill), draft.partyPhone, {
+        customerName: draft.partyName,
+        docNo: draft.number,
+        amountDue: formatINR(pseudoBill.balanceDue)
+      });
     }
 
     function openWhatsAppShareModalForBill(billId) {
@@ -3091,7 +3119,11 @@
       if (!biz) return;
       const b = biz.bills.find(x => x.id === billId);
       if (!b) return;
-      showWhatsAppModal(`Share ${b.number} via WhatsApp`, buildBillWhatsAppMessage(biz, b), b.partyPhone);
+      showWhatsAppModal(`Share ${b.number} via WhatsApp`, buildBillWhatsAppMessage(biz, b), b.partyPhone, {
+        customerName: b.partyName,
+        docNo: b.number,
+        amountDue: formatINR(b.balanceDue)
+      });
     }
 
     function buildBillWhatsAppMessage(biz, bill) {
@@ -3108,10 +3140,14 @@
       const party = biz.parties.find(p => p.id === partyId);
       if (!party) return;
       const msg = `Namaste ${party.name},\n\nThis is a friendly payment reminder from *${biz.name}*.\nPending Balance: *${formatINR(party.balance)}*${party.lastDueDate ? ` (since ${party.lastDueDate})` : ``}.${biz.upiId ? `\n\nPay conveniently via UPI: ${biz.upiId}` : ``}\n\nThank you!`;
-      showWhatsAppModal(`Send Payment Reminder`, msg, party.phone);
+      showWhatsAppModal(`Send Payment Reminder`, msg, party.phone, {
+        customerName: party.name,
+        docNo: `Pending Udhaar`,
+        amountDue: formatINR(party.balance)
+      });
     }
 
-    function showWhatsAppModal(title, messageText, rawPhone) {
+    function showWhatsAppModal(title, messageText, rawPhone, meta = {}) {
       const modalTitle = document.getElementById(`modal-title`);
       const modalBody = document.getElementById(`modal-body`);
       const backdrop = document.getElementById(`modal-backdrop`);
@@ -3120,6 +3156,13 @@
       const cleanPhone = formatWaPhone(rawPhone);
       const waDeepLink = `whatsapp://send?${cleanPhone ? `phone=${cleanPhone}&` : ``}text=${encodeURIComponent(messageText)}`;
       const waDisplayRef = `wa.me/${cleanPhone || `91XXXXXXXXXX`}?text=...`;
+      const hasApi = Boolean(appState.whatsappPhoneId && appState.whatsappToken);
+
+      window.__pendingWaMeta = {
+        customerName: meta.customerName || `Customer`,
+        docNo: meta.docNo || `Bill`,
+        amountDue: meta.amountDue || `0`
+      };
 
       modalTitle.textContent = title;
       modalBody.innerHTML = `
@@ -3129,16 +3172,24 @@
         </div>
         <div class="field-group">
           <label class="label-text" for="wa-msg-edit">WhatsApp Message Preview</label>
-          <textarea id="wa-msg-edit" class="textarea" style="min-height:165px;" oninput="refreshWaDeepLink()">${escapeHtml(messageText)}</textarea>
+          <textarea id="wa-msg-edit" class="textarea" style="min-height:150px;" oninput="refreshWaDeepLink()">${escapeHtml(messageText)}</textarea>
         </div>
         <div class="glass-tile" style="font-size:0.8rem;">
-          <div class="muted">Target wa.me format:</div>
+          <div class="muted">Free mode link:</div>
           <div class="mono" id="wa-ref-preview" style="word-break:break-all;margin-top:2px;">${escapeHtml(waDisplayRef)}</div>
         </div>
-        <div class="row-between">
-          <button type="button" class="btn btn-secondary" onclick="copyWhatsAppMessage()">Copy Message</button>
-          <a id="wa-launch-btn" href="${waDeepLink}" class="btn btn-whatsapp">Open in WhatsApp</a>
+        <div class="row-between" style="flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="copyWhatsAppMessage()">Copy Message</button>
+          <div class="row-wrap" style="gap:8px;">
+            ${hasApi ? `
+              <button type="button" class="btn btn-primary btn-sm" onclick="sendViaWhatsAppCloudAPI(document.getElementById('wa-phone-edit').value, window.__pendingWaMeta.customerName, window.__pendingWaMeta.docNo, window.__pendingWaMeta.amountDue)">
+                Send via Official API
+              </button>
+            ` : ``}
+            <a id="wa-launch-btn" href="${waDeepLink}" class="btn btn-whatsapp btn-sm">Open in WhatsApp (Free)</a>
+          </div>
         </div>
+        ${!hasApi ? `<div class="muted" style="font-size:0.75rem;text-align:right;">Want auto-send for a larger business? Add your Meta API details in <strong>Sync &amp; Settings</strong>.</div>` : ``}
       `;
       backdrop.classList.add(`open`);
     }
@@ -3227,8 +3278,6 @@
         return;
       }
 
-      // "got" reduces customer receivable (or makes supplier balance less negative? No, got means cash received from party -> balance decreases)
-      // "gave" increases receivable / pays supplier -> balance increases
       const delta = type === `got` ? -amount : amount;
       party.balance = Number((Number(party.balance || 0) + delta).toFixed(2));
       if (delta > 0 && party.balance > 0) party.lastDueDate = todayIso();
@@ -3785,7 +3834,6 @@
       }
     }
 
-    // Timestamp-based Smart Merge
     function mergeRecordArrayByTimestamp(localArr, incomingArr, stats) {
       const map = new Map();
       for (const r of (localArr || [])) map.set(r.id, r);
@@ -3813,7 +3861,6 @@
         return stats;
       }
 
-      // Smart Merge across businesses and nested collections
       for (const incBiz of incoming.businesses) {
         const curBiz = appState.businesses.find(b => b.id === incBiz.id);
         if (!curBiz) {
@@ -3846,7 +3893,6 @@
       return stats;
     }
 
-    // 1-Click Linked Folder Sync (File System Access API + Portable Sync Fallback)
     async function linkSyncFolder() {
       const statusEl = document.getElementById(`folder-sync-status`);
       if (typeof window.showDirectoryPicker === `function`) {
@@ -3882,9 +3928,7 @@
             if (Array.isArray(parsed.businesses)) {
               stats = applyIncomingWorkspaceData(parsed, `merge`);
             }
-          } catch (readErr) {
-            // No prior file yet; create below
-          }
+          } catch (readErr) {}
           const writeHandle = await linkedDirHandle.getFileHandle(`lekha-sync.lekha`, { create: true });
           const writable = await writeHandle.createWritable();
           await writable.write(JSON.stringify(appState, null, 2));
@@ -3905,7 +3949,6 @@
       }
     }
 
-    // Fast Delta Sync QR / Code Transfer (PC <-> Phone)
     function generateDeltaSyncCode() {
       const biz = getActiveBusiness();
       if (!biz) return;
@@ -4006,6 +4049,10 @@
       setVal(`edit-biz-phone`, biz.phone);
       setVal(`edit-biz-address`, biz.address);
 
+      setVal(`wa-phone-id`, appState.whatsappPhoneId || ``);
+      setVal(`wa-template`, appState.whatsappTemplate || `lekha_invoice_reminder`);
+      setVal(`wa-token`, appState.whatsappToken || ``);
+
       const delBtn = document.getElementById(`btn-delete-biz`);
       if (delBtn) {
         delBtn.dataset.armed = `false`;
@@ -4064,6 +4111,71 @@
       persistState();
       enterMainWorkspace();
       showToast(`Store profile deleted.`);
+    }
+
+    // =========================================================================
+    // 17. OFFICIAL META WHATSAPP CLOUD API (OPTIONAL DUAL-MODE)
+    // =========================================================================
+    function saveWhatsAppConfig() {
+      appState.whatsappPhoneId = (document.getElementById(`wa-phone-id`)?.value || ``).trim();
+      appState.whatsappToken = (document.getElementById(`wa-token`)?.value || ``).trim();
+      appState.whatsappTemplate = (document.getElementById(`wa-template`)?.value || ``).trim() || `lekha_invoice_reminder`;
+      persistState();
+      showToast(`WhatsApp API settings saved locally.`);
+    }
+
+    async function sendViaWhatsAppCloudAPI(toPhone, customerName, docNo, amountDue) {
+      const phoneNumberId = appState.whatsappPhoneId;
+      const token = appState.whatsappToken;
+      if (!phoneNumberId || !token) {
+        showToast(`Add your Meta WhatsApp API details in Sync & Settings first.`);
+        return;
+      }
+
+      const cleanPhone = formatWaPhone(toPhone);
+      if (!cleanPhone) {
+        showToast(`Please enter a valid customer WhatsApp number.`);
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://graph.facebook.com/v21.0/${phoneNumberId}/messages`, {
+          method: `POST`,
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': `application/json`
+          },
+          body: JSON.stringify({
+            messaging_product: `whatsapp`,
+            to: cleanPhone,
+            type: `template`,
+            template: {
+              name: appState.whatsappTemplate || `lekha_invoice_reminder`,
+              language: { code: `en` },
+              components: [
+                {
+                  type: `body`,
+                  parameters: [
+                    { type: `text`, text: String(customerName || `Customer`) },
+                    { type: `text`, text: String(docNo || `Bill`) },
+                    { type: `text`, text: String(amountDue || `0`) }
+                  ]
+                }
+              ]
+            }
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          showToast(`WhatsApp message sent via Official Cloud API!`);
+          closeModal();
+        } else {
+          showToast(data.error?.message || `WhatsApp API error. Check token & template.`);
+        }
+      } catch (err) {
+        showToast(`Network error reaching Meta WhatsApp API.`);
+      }
     }
 
     // Boot
